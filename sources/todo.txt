@@ -2,10 +2,9 @@
 # Format : identifiant | lien | début (s) | fin (s)
 # RÈGLES : vidéos HORIZONTALES (plateaux, podcasts), jamais de Shorts verticaux ni de vidéos déjà sous-titrées.
 # Sujets de société (travail, argent, couple, génération Z, médias). PAS de politique pure (élus, immigration, partis).
-qvema-investisseurs | https://www.youtube.com/watch?v=xPaDjmZfBmM | 0 | 84
-boudjellal-zemmour-mourad | https://www.youtube.com/watch?v=fsGwAhLB5mQ | 0 | 70
-guiraud-police-cannabis | https://www.youtube.com/watch?v=c5WZvw132is | 28 | 95
-melenchon-zemmour-immigration | https://www.youtube.com/watch?v=IBZZAtCeH0k | 840 | 920
-melenchon-zemmour-creolisation | https://www.youtube.com/watch?v=IBZZAtCeH0k | 1740 | 1820
-melenchon-zemmour-violences | https://www.youtube.com/watch?v=IBZZAtCeH0k | 2220 | 2300
-melenchon-zemmour-scandaleux | https://www.youtube.com/watch?v=IBZZAtCeH0k | 2460 | 2540
+gg-profs-35h | https://www.youtube.com/watch?v=slZ62-gZYtw | 0 | 77
+gg-restaurateur-rupture | https://www.youtube.com/watch?v=cluYGU8WVx4 | 0 | 66
+tbt9-smic-3000 | https://www.youtube.com/watch?v=G0PgiWGp-Jc | 0 | 90
+gg-prelevements-50 | https://www.youtube.com/watch?v=_VcePvtDnws | 0 | 67
+gg-temps-de-travail | https://www.youtube.com/watch?v=iWP6ym2UKuQ | 0 | 90
+tbt9-carla-salaire | https://www.youtube.com/watch?v=wV3erkCtmI8 | 0 | 95

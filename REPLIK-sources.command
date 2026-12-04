@@ -6,6 +6,10 @@ REPO="shinkoco/replik-videos"
 [ -d "$DIR/.git" ] || git clone -q "https://github.com/$REPO" "$DIR"
 cd "$DIR" && git pull --rebase -q
 gh release view sources -R "$REPO" >/dev/null 2>&1 || gh release create sources -R "$REPO" -t "Sources" -n "Sources à monter (supprimées après publication)" >/dev/null
+# ménage : supprime de la release les sources déjà publiées ou écartées (listées dans done.txt)
+for id in $(grep -v '^#' sources/done.txt 2>/dev/null); do
+  gh release delete-asset sources "$id.mp4" -R "$REPO" -y >/dev/null 2>&1 && echo "🧹 $id supprimé"
+done
 have=$(gh release view sources -R "$REPO" --json assets -q '.assets[].name')
 done_list=$(cat sources/done.txt 2>/dev/null)
 mkdir -p /tmp/replik && n=0
