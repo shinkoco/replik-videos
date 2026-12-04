@@ -1,5 +1,7 @@
 # Liste des sources à télécharger (remplie chaque matin par la tâche REPLIK).
 # Format : identifiant | lien | début (s) | fin (s)
+# RÈGLES : vidéos HORIZONTALES (plateaux, podcasts), jamais de Shorts verticaux ni de vidéos déjà sous-titrées.
+# Sujets de société (travail, argent, couple, génération Z, médias). PAS de politique pure (élus, immigration, partis).
 qvema-investisseurs | https://www.youtube.com/watch?v=xPaDjmZfBmM | 0 | 84
 boudjellal-zemmour-mourad | https://www.youtube.com/watch?v=fsGwAhLB5mQ | 0 | 70
 guiraud-police-cannabis | https://www.youtube.com/watch?v=c5WZvw132is | 28 | 95
