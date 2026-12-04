@@ -2,7 +2,7 @@
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
 # Traite les deux chaînes à la suite : REPLIK (débats FR) puis OUTRATL (débats anglophones)
-for CHAN in replik outratl; do
+for CHAN in replik outratl tellr; do
 DIR="$HOME/$CHAN-videos"
 REPO="shinkoco/$CHAN-videos"
 echo ""; echo "===== $(echo $CHAN | tr a-z A-Z) ====="
@@ -17,7 +17,7 @@ done
 have=$(gh release view sources -R "$REPO" --json assets -q '.assets[].name')
 done_list=$(cat sources/done.txt 2>/dev/null)
 mkdir -p /tmp/replik && n=0
-while IFS='|' read -r id url start end; do
+while IFS="|" read -r -u 3 id url start end; do
   id=$(echo "$id" | xargs); url=$(echo "$url" | xargs); start=$(echo "$start" | xargs); end=$(echo "$end" | xargs)
   [[ -z "$id" || "$id" == \#* ]] && continue
   grep -qx "$id.mp4" <<<"$have" && continue
@@ -39,7 +39,7 @@ while IFS='|' read -r id url start end; do
   else
     echo "   ⚠️  échec (vidéo trop longue ou indisponible), on passe au suivant"
   fi
-done < sources/todo.txt
+done 3< sources/todo.txt
 echo "✅ $(echo $CHAN | tr a-z A-Z) : $n source(s) envoyée(s)."
 done
 echo "Tu peux fermer cette fenêtre."
