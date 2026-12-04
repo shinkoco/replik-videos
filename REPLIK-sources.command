@@ -1,8 +1,11 @@
 #!/bin/bash
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
-DIR="$HOME/replik-videos"
-REPO="shinkoco/replik-videos"
+# Traite les deux chaînes à la suite : REPLIK (débats FR) puis OUTRATL (débats anglophones)
+for CHAN in replik outratl; do
+DIR="$HOME/$CHAN-videos"
+REPO="shinkoco/$CHAN-videos"
+echo ""; echo "===== $(echo $CHAN | tr a-z A-Z) ====="
 [ -d "$DIR/.git" ] || git clone -q "https://github.com/$REPO" "$DIR"
 cd "$DIR" && git pull --rebase -q
 gh release view sources -R "$REPO" >/dev/null 2>&1 || gh release create sources -R "$REPO" -t "Sources" -n "Sources à monter (supprimées après publication)" >/dev/null
@@ -37,5 +40,7 @@ while IFS='|' read -r id url start end; do
     echo "   ⚠️  échec (vidéo trop longue ou indisponible), on passe au suivant"
   fi
 done < sources/todo.txt
-echo "✅ $n source(s) envoyée(s). Tu peux fermer cette fenêtre."
+echo "✅ $(echo $CHAN | tr a-z A-Z) : $n source(s) envoyée(s)."
+done
+echo "Tu peux fermer cette fenêtre."
 read -p "Appuie sur Entrée pour fermer."
