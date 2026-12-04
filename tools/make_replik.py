@@ -15,8 +15,7 @@ spec.json :
 }
 Charte REPLIK (validée le 04/12/2026) : noir #0A0A0A, jaune #FFD23F, blanc #EEF0F2,
 police Plus Jakarta Sans, logo REPL/K (le slash remplace le I), slogan « Ça répond. ».
-Mise en page : écran divisé empilé. 2 visages : gauche en haut, droite en bas.
-1 visage : le visage en haut, le plan large en bas (fond flouté).
+Mise en page décidée plan par plan : 2 visages = écran divisé, 1 visage = plein écran, aucun = plan entier.
 """
 import json, os, subprocess, sys, tempfile
 import cv2, numpy as np
@@ -212,115 +211,110 @@ def feat(frame, f):
     return e / (np.linalg.norm(e) + 1e-9)
 
 
+def scene_cuts(spec, rx, ry, rw, rh):
+    """Coupures de plan exactes (détection de scène ffmpeg), en secondes relatives au début."""
+    t0, t1 = spec["start"], spec["end"]
+    r = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(t0), "-t", str(t1 - t0), "-i", spec["src"], "-an",
+                        "-vf", f"crop={rw}:{rh}:{rx}:{ry},scale=320:-2,select='gt(scene,0.3)',showinfo",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    cuts = [float(m) for m in __import__("re").findall(r"pts_time:([0-9.]+)", r.stderr)]
+    return [0.0] + [c for c in cuts if c > 0.3] + [t1 - t0]
+
+
 def render_base(spec, out):
-    """Chaque personne a son panneau fixe (personne 1 en haut, 2 en bas).
-    Quand une seule est à l'image, elle passe en plein écran (jamais d'image figée)."""
+    """Décision PAR PLAN (entre deux coupures) pour une image stable, sans saut ni image figée :
+    - 2 visages dans le plan : écran divisé (gauche en haut, droite en bas) ;
+    - 1 visage : plein écran sur la personne ;
+    - aucun visage (plateau, public, plan large) : le plan entier, sans le couper.
+    Le cadrage suit doucement la personne à l'intérieur d'un plan (images clés toutes les 1,5 s)."""
     cap = cv2.VideoCapture(spec["src"])
     rx, ry, rw, rh = spec.get("region") or [0, 0, int(cap.get(3)), int(cap.get(4))]
     t0, t1 = spec["start"], spec["end"]
     n = int((t1 - t0) * FPS)
-    # 1) analyse tous les 0,25 s : visages + signatures, puis 2 groupes (k-moyennes)
-    samples, dets, prev = [], [], None
-    tt = t0
-    while tt < t1:
-        cap.set(cv2.CAP_PROP_POS_MSEC, tt * 1000)
-        ok, fr = cap.read()
-        if not ok:
-            break
-        fr = fr[ry:ry + rh, rx:rx + rw]
-        hist = cv2.calcHist([cv2.cvtColor(fr, cv2.COLOR_BGR2HSV)], [0, 1], None, [16, 16], [0, 180, 0, 256])
-        cut = prev is not None and cv2.compareHist(prev, hist, cv2.HISTCMP_CORREL) < 0.6
-        prev = hist
-        fs = faces(fr)
-        for f in fs:
-            dets.append((len(samples), f, feat(fr, f), fr))
-        samples.append((fs, cut))
-        tt += 0.25
-    # ancres : les deux visages d'un plan à deux (gauche = haut), sinon les 2 visages les plus différents
-    rep = {}
-    pairs = {}
-    for si, f, e, fr in dets:
-        pairs.setdefault(si, []).append((f, e))
-    two = [v for v in pairs.values() if len(v) == 2]
-    if two:
-        best = max(two, key=lambda v: min(v[0][0][2], v[1][0][2]))
-        (fa, ea), (fb, eb) = sorted(best, key=lambda x: x[0][0])
-        anchors = [ea, eb]
-    elif dets:
-        e0 = dets[0][2]
-        e1 = min((d[2] for d in dets), key=lambda e: float(e @ e0))
-        anchors = [e0, e1] if float(e1 @ e0) < 0.4 else [e0]
-    else:
-        anchors = []
-    lab = []
-    for si, f, e, fr in dets:
-        sims = [float(e @ a) for a in anchors]
-        lab.append(int(np.argmax(sims)) if sims and max(sims) > 0.4 else -1)   # -1 = autre personne
-    plan = [({}, cut) for _, cut in samples]
-    real = [set() for _ in samples]
-    for (si, f, _, fr), l in zip(dets, lab):
-        if l < 0 or l in plan[si][0]:
+    bounds = scene_cuts(spec, rx, ry, rw, rh)
+    shots = []
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        if b - a < 0.05:
             continue
-        plan[si][0][l] = f
-        real[si].add(l)
-        if l not in rep or f[2] > rep[l][0]:
-            rep[l] = (f[2], panel_from(fr, f[0], f[1]))
-    last, age = {}, 0
-    for i, (found, cut) in enumerate(plan):
-        if cut:
-            last, age = {}, 0
-        if not found and last and age < 6:
-            plan[i] = (dict(last), cut); age += 1
-        else:
-            age = 0
-        last = plan[i][0]
-    # lissage des centres dans un même plan
-    smooth, cur = [], {}
-    for found, cut in plan:
-        nxt = {}
-        for k, f in found.items():
-            c = np.array(f[:2])
-            if k in cur and not cut:
-                c = 0.6 * cur[k] + 0.4 * c
-            nxt[k] = c
-        cur = nxt if not cut else nxt
-        smooth.append(dict(nxt))
-    # 2) rendu
+        times = list(np.arange(a + 0.15, b - 0.1, 1.5)) or [(a + b) / 2]
+        keys = []
+        for tt in times:
+            cap.set(cv2.CAP_PROP_POS_MSEC, (t0 + tt) * 1000)
+            ok, fr = cap.read()
+            if not ok:
+                continue
+            fr = fr[ry:ry + rh, rx:rx + rw]
+            fs = [f for f in faces(fr) if f[2] > rh * 0.09]
+            keys.append((tt, sorted(fs, key=lambda f: f[0])))
+        counts = [min(len(k[1]), 2) for k in keys]
+        mode = max(set(counts), key=counts.count) if counts else 0
+        pts = [(tt, [(f[0], f[1]) for f in fs]) for tt, fs in keys if len(fs) >= mode and mode > 0]
+        if mode == 2:
+            pts = [(tt, c[:1] + c[-1:]) for tt, c in pts]      # la plus à gauche, la plus à droite
+        elif mode == 1:
+            pts = [(tt, [max(c, key=lambda p: 0)]) for tt, c in pts]
+        shots.append((a, b, mode, pts))
+
+    def centers(shot, t):
+        a, b, mode, pts = shot
+        if not pts:
+            return None
+        if t <= pts[0][0]:
+            return pts[0][1]
+        if t >= pts[-1][0]:
+            return pts[-1][1]
+        for (ta, ca), (tb, cb) in zip(pts[:-1], pts[1:]):
+            if ta <= t <= tb:
+                k = (t - ta) / (tb - ta)
+                return [(xa + k * (xb - xa), ya + k * (yb - ya)) for (xa, ya), (xb, yb) in zip(ca, cb)]
+        return pts[-1][1]
+
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-ss", str(t0), "-t", str(t1 - t0), "-i", spec["src"],
                            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-shortest", out],
                           stdin=subprocess.PIPE)
-    # lecture fluide : ffmpeg décode l'extrait à FPS constant (pas de saut d'images)
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", spec["src"],
                             "-vf", f"crop={rw}:{rh}:{rx}:{ry},fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                            stdout=subprocess.PIPE)
     fsize = rw * rh * 3
-    _sp = os.path.join(tempfile.mkdtemp(), 'seam.png'); seam_png(_sp)
+    _sp = os.path.join(tempfile.mkdtemp(), "seam.png"); seam_png(_sp)
     seam = cv2.cvtColor(np.array(Image.open(_sp)), cv2.COLOR_RGBA2BGRA).astype(np.float32)
-    held = {}           # dernière image connue de chaque personne
-    fr = None
+    a_ = seam[:, :, 3:4] / 255.0
+    fr, si = None, 0
     for i in range(n):
-        t = t0 + i / FPS
+        t = i / FPS
         buf = dec.stdout.read(fsize)
         if len(buf) == fsize:
             fr = np.frombuffer(buf, np.uint8).reshape(rh, rw, 3)
         if fr is None:
             break
-        si = min(int((t - t0) / 0.25), len(smooth) - 1)
-        st = smooth[si]
-        exact = abs((t - t0) - si * 0.25) < 0.5 / FPS
-        present = [k for k in (0, 1) if k in st]
-        if len(present) == 2:
-            out_f = np.vstack([panel_from(fr, *st[0][:2]), panel_from(fr, *st[1][:2])])
-            a_ = seam[:, :, 3:4] / 255.0
+        while si + 1 < len(shots) and t >= shots[si][1]:
+            si += 1
+        shot = shots[si] if shots else (0, 0, 0, [])
+        c = centers(shot, t)
+        if shot[2] == 2 and c:
+            out_f = np.vstack([panel_from(fr, *c[0]), panel_from(fr, *c[1])])
             out_f = (out_f * (1 - a_) + seam[:, :, :3] * a_).astype(np.uint8)
-        elif len(present) == 1:
-            out_f = full_from(fr, *st[present[0]][:2])
+        elif shot[2] == 1 and c:
+            out_f = full_from(fr, *c[0])
         else:
-            out_f = full_from(fr, fr.shape[1] / 2, fr.shape[0] / 2)
+            out_f = wide_full(fr)
         ff.stdin.write(out_f.tobytes())
-    ff.stdin.close(); ff.wait()
+    dec.stdout.close(); ff.stdin.close(); ff.wait()
+
+
+def wide_full(frame):
+    """Plan entier (rien n'est coupé) centré sur un fond flouté plein écran."""
+    h, w = frame.shape[:2]
+    bg = cv2.GaussianBlur(cv2.resize(frame, (int(H * w / h), H))[:, :W] if int(H * w / h) >= W else cv2.resize(frame, (W, H)), (0, 0), 30)
+    bg = cv2.resize(bg, (W, H))
+    fh = int(W * h / w)
+    fg = cv2.resize(frame, (W, fh), interpolation=cv2.INTER_CUBIC)
+    y = (H - fh) // 2
+    bg = (bg * 0.55).astype(np.uint8)
+    bg[y:y + fh] = fg
+    return bg
 
 
 def run(cmd):
@@ -328,7 +322,11 @@ def run(cmd):
 
 
 def main(spec_path, out):
+    global FPS
     spec = json.load(open(spec_path))
+    # même cadence que la source (25 ou 30 i/s) : sinon des images sont dupliquées et ça saccade
+    _fps = cv2.VideoCapture(spec["src"]).get(cv2.CAP_PROP_FPS) or 30
+    FPS = 25 if abs(_fps - 25) < 1 else (24 if abs(_fps - 24) < 0.5 else 30)
     tmp = tempfile.mkdtemp(prefix="replik_")
     hook_s, end_s = spec.get("hook_secs", 3.0), spec.get("end_secs", 3.5)
     base = os.path.join(tmp, "base.mp4")

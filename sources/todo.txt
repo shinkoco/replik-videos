@@ -1,12 +1,11 @@
 # Liste des sources à télécharger (remplie chaque matin par la tâche REPLIK).
 # Format : identifiant | lien | début (s) | fin (s)
 # RÈGLES : vidéos HORIZONTALES (plateaux, podcasts), jamais de Shorts verticaux ni de vidéos déjà sous-titrées.
-# début/fin = auto : le Mac prend tout seul le passage le plus revu de la vidéo (80 s).
+# début/fin = auto : le Mac télécharge la vidéo ENTIÈRE (25 min max) ; la tâche choisit le meilleur moment.
 # Sujets de société (travail, argent, couple, génération Z, médias). PAS de politique pure (élus, immigration, partis).
-tbt9-carla-salaire | https://www.youtube.com/watch?v=wV3erkCtmI8 | 0 | 95
-gg-moins-travailler | https://www.youtube.com/watch?v=1mECXaDAElE | auto | auto
-tbt9-verdez-explose | https://www.youtube.com/watch?v=Shqm08WdflE | auto | auto
-tbt9-desaccord-chroniqueurs | https://www.youtube.com/watch?v=cAz2yy_0Qq0 | auto | auto
-tbt9-polska-verdez | https://www.youtube.com/watch?v=00hYZ1OEX3M | auto | auto
-onpc-natoo-argent | https://www.youtube.com/watch?v=ju-zFct94-k | auto | auto
-tbt9-50-milliards | https://www.youtube.com/watch?v=3kif-Yahu8s | auto | auto
+gg-moins-travailler-full | https://www.youtube.com/watch?v=1mECXaDAElE | auto | auto
+tbt9-verdez-explose-full | https://www.youtube.com/watch?v=Shqm08WdflE | auto | auto
+tbt9-desaccord-chroniqueurs-full | https://www.youtube.com/watch?v=cAz2yy_0Qq0 | auto | auto
+tbt9-polska-verdez-full | https://www.youtube.com/watch?v=00hYZ1OEX3M | auto | auto
+onpc-natoo-argent-full | https://www.youtube.com/watch?v=ju-zFct94-k | auto | auto
+tbt9-50-milliards-full | https://www.youtube.com/watch?v=3kif-Yahu8s | auto | auto
