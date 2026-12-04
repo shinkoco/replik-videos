@@ -1,10 +1,12 @@
 # Liste des sources à télécharger (remplie chaque matin par la tâche REPLIK).
 # Format : identifiant | lien | début (s) | fin (s)
 # RÈGLES : vidéos HORIZONTALES (plateaux, podcasts), jamais de Shorts verticaux ni de vidéos déjà sous-titrées.
+# début/fin = auto : le Mac prend tout seul le passage le plus revu de la vidéo (80 s).
 # Sujets de société (travail, argent, couple, génération Z, médias). PAS de politique pure (élus, immigration, partis).
-gg-profs-35h | https://www.youtube.com/watch?v=slZ62-gZYtw | 0 | 77
-gg-restaurateur-rupture | https://www.youtube.com/watch?v=cluYGU8WVx4 | 0 | 66
-tbt9-smic-3000 | https://www.youtube.com/watch?v=G0PgiWGp-Jc | 0 | 90
-gg-prelevements-50 | https://www.youtube.com/watch?v=_VcePvtDnws | 0 | 67
-gg-temps-de-travail | https://www.youtube.com/watch?v=iWP6ym2UKuQ | 0 | 90
 tbt9-carla-salaire | https://www.youtube.com/watch?v=wV3erkCtmI8 | 0 | 95
+gg-moins-travailler | https://www.youtube.com/watch?v=1mECXaDAElE | auto | auto
+tbt9-verdez-explose | https://www.youtube.com/watch?v=Shqm08WdflE | auto | auto
+tbt9-desaccord-chroniqueurs | https://www.youtube.com/watch?v=cAz2yy_0Qq0 | auto | auto
+tbt9-polska-verdez | https://www.youtube.com/watch?v=00hYZ1OEX3M | auto | auto
+onpc-natoo-argent | https://www.youtube.com/watch?v=ju-zFct94-k | auto | auto
+tbt9-50-milliards | https://www.youtube.com/watch?v=3kif-Yahu8s | auto | auto
