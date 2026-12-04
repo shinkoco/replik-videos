@@ -40,14 +40,15 @@ def font(size, weight=800):
 
 
 def tokens(text):
-    """'a *b c* d' -> [(mot, surligné)]"""
+    """'a *b c*, d' -> [(mot, surligné)] ; les * peuvent être collés à la ponctuation."""
     out, hl = [], False
     for w in text.split():
-        start, end = w.startswith("*"), w.endswith("*") and len(w) > 1
-        if start:
+        starts = w.startswith("*")
+        if starts:
             hl = True
-        out.append((w.strip("*"), hl))
-        if end:
+        ends = "*" in w[1:] if starts else "*" in w
+        out.append((w.replace("*", ""), hl))
+        if ends:
             hl = False
     return out
 
