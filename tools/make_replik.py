@@ -185,6 +185,17 @@ def panel_from(frame, cx, cy):
     return cv2.resize(frame[y:y + ch, x:x + cw], (W, PH), interpolation=cv2.INTER_CUBIC)
 
 
+def full_from(frame, cx, cy):
+    """Plein écran 9:16 centré sur une personne (quand elle est seule à l'image)."""
+    h, w = frame.shape[:2]
+    ch = h
+    cw = int(ch * W / H)
+    if cw > w:
+        cw, ch = w, int(w * H / W)
+    x = int(min(max(cx - cw / 2, 0), w - cw))
+    return cv2.resize(frame[0:ch, x:x + cw], (W, H), interpolation=cv2.INTER_CUBIC)
+
+
 def wide_panel(frame):
     h, w = frame.shape[:2]
     bg = cv2.GaussianBlur(cv2.resize(frame, (W, PH)), (0, 0), 25)
@@ -203,7 +214,7 @@ def feat(frame, f):
 
 def render_base(spec, out):
     """Chaque personne a son panneau fixe (personne 1 en haut, 2 en bas).
-    Quand une seule est à l'image, l'autre panneau montre sa dernière image connue."""
+    Quand une seule est à l'image, elle passe en plein écran (jamais d'image figée)."""
     cap = cv2.VideoCapture(spec["src"])
     rx, ry, rw, rh = spec.get("region") or [0, 0, int(cap.get(3)), int(cap.get(4))]
     t0, t1 = spec["start"], spec["end"]
@@ -285,6 +296,8 @@ def render_base(spec, out):
                             "-vf", f"crop={rw}:{rh}:{rx}:{ry},fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                            stdout=subprocess.PIPE)
     fsize = rw * rh * 3
+    _sp = os.path.join(tempfile.mkdtemp(), 'seam.png'); seam_png(_sp)
+    seam = cv2.cvtColor(np.array(Image.open(_sp)), cv2.COLOR_RGBA2BGRA).astype(np.float32)
     held = {}           # dernière image connue de chaque personne
     fr = None
     for i in range(n):
@@ -297,19 +310,16 @@ def render_base(spec, out):
         si = min(int((t - t0) / 0.25), len(smooth) - 1)
         st = smooth[si]
         exact = abs((t - t0) - si * 0.25) < 0.5 / FPS
-        panels = []
-        for k in (0, 1):
-            if k in st:
-                p = panel_from(fr, *st[k][:2])
-                if exact and k in real[si]:
-                    held[k] = p
-            elif k in held or k in rep:
-                h_ = held.get(k, rep[k][1] if k in rep else None)
-                p = cv2.addWeighted(h_, 0.85, np.zeros_like(h_), 0.15, 0)   # légèrement assombri
-            else:
-                p = wide_panel(fr)
-            panels.append(p)
-        ff.stdin.write(np.vstack(panels).tobytes())
+        present = [k for k in (0, 1) if k in st]
+        if len(present) == 2:
+            out_f = np.vstack([panel_from(fr, *st[0][:2]), panel_from(fr, *st[1][:2])])
+            a_ = seam[:, :, 3:4] / 255.0
+            out_f = (out_f * (1 - a_) + seam[:, :, :3] * a_).astype(np.uint8)
+        elif len(present) == 1:
+            out_f = full_from(fr, *st[present[0]][:2])
+        else:
+            out_f = full_from(fr, fr.shape[1] / 2, fr.shape[0] / 2)
+        ff.stdin.write(out_f.tobytes())
     ff.stdin.close(); ff.wait()
 
 
@@ -323,12 +333,11 @@ def main(spec_path, out):
     hook_s, end_s = spec.get("hook_secs", 3.0), spec.get("end_secs", 3.5)
     base = os.path.join(tmp, "base.mp4")
     render_base(spec, base)
-    for name, fn in (("tag", lambda p: tag_png(spec, p)), ("seam", seam_png), ("hook", lambda p: hook_png(spec, p))):
+    for name, fn in (("tag", lambda p: tag_png(spec, p)), ("hook", lambda p: hook_png(spec, p))):
         fn(os.path.join(tmp, name + ".png"))
-    inputs = ["-i", base] + sum((["-i", os.path.join(tmp, n + ".png")] for n in ("seam", "tag", "hook")), [])
-    filt = ["[0:v][1:v]overlay=0:0[v1]",
-            f"[v1][2:v]overlay=0:0:enable='gte(t,{hook_s})'[v2]",
-            f"[v2][3:v]overlay=0:0:enable='lt(t,{hook_s})'[v3]"]
+    inputs = ["-i", base] + sum((["-i", os.path.join(tmp, n + ".png")] for n in ("tag", "hook")), [])
+    filt = [f"[0:v][1:v]overlay=0:0:enable='gte(t,{hook_s})'[v2]",
+            f"[v2][2:v]overlay=0:0:enable='lt(t,{hook_s})'[v3]"]
     last = "v3"
     caps = sorted(spec.get("captions", []))
     for i, (a, b, text) in enumerate(caps):
@@ -337,7 +346,7 @@ def main(spec_path, out):
         p = os.path.join(tmp, f"c{i}.png")
         caption_png(text, p)
         inputs += ["-i", p]
-        filt.append(f"[{last}][{4 + i}:v]overlay=0:{PH + 40}:enable='between(t,{max(a, hook_s)},{b})'[c{i}]")
+        filt.append(f"[{last}][{3 + i}:v]overlay=0:{PH + 40}:enable='between(t,{max(a, hook_s)},{b})'[c{i}]")
         last = f"c{i}"
     clip = os.path.join(tmp, "clip.mp4")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", f"[{last}]", "-map", "0:a",
