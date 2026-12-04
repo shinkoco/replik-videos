@@ -1,29 +1,27 @@
 #!/bin/bash
-# REPLIK — télécharge les sources du jour en pleine qualité et les envoie sur GitHub.
-# Double-clique sur ce fichier (Mac). Prérequis, une seule fois : voir sources/README.md
-set -e
+# REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
+# Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
 DIR="$HOME/replik-videos"
-if [ ! -d "$DIR/.git" ]; then
-  git clone https://github.com/shinkoco/replik-videos "$DIR"
-fi
-cd "$DIR"
-git pull --rebase -q
-n=0
+REPO="shinkoco/replik-videos"
+[ -d "$DIR/.git" ] || git clone -q "https://github.com/$REPO" "$DIR"
+cd "$DIR" && git pull --rebase -q
+gh release view sources -R "$REPO" >/dev/null 2>&1 || gh release create sources -R "$REPO" -t "Sources" -n "Sources à monter (supprimées après publication)" >/dev/null
+have=$(gh release view sources -R "$REPO" --json assets -q '.assets[].name')
+done_list=$(cat sources/done.txt 2>/dev/null)
+mkdir -p /tmp/replik && n=0
 while IFS='|' read -r id url start end; do
   id=$(echo "$id" | xargs); url=$(echo "$url" | xargs); start=$(echo "$start" | xargs); end=$(echo "$end" | xargs)
   [[ -z "$id" || "$id" == \#* ]] && continue
-  out="sources/inbox/$id.mp4"
-  [ -f "$out" ] && continue
+  grep -qx "$id.mp4" <<<"$have" && continue
+  grep -qx "$id" <<<"$done_list" && continue
   echo "⬇️  $id"
-  yt-dlp -q --no-warnings -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
-    --merge-output-format mp4 --download-sections "*${start}-${end}" -o "$out" "$url" && n=$((n+1))
+  out="/tmp/replik/$id.mp4"; rm -f "$out"
+  if yt-dlp -q --no-warnings -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
+       --merge-output-format mp4 --download-sections "*${start}-${end}" -o "$out" "$url"; then
+    gh release upload sources "$out" -R "$REPO" --clobber && n=$((n+1)) && rm -f "$out"
+  else
+    echo "   ⚠️  échec, on passe au suivant"
+  fi
 done < sources/todo.txt
-if [ "$n" -gt 0 ]; then
-  git add sources/inbox/*.mp4
-  git commit -qm "Sources du $(date +%d/%m) ($n)"
-  git push -q
-  echo "✅ $n source(s) envoyée(s). Tu peux fermer cette fenêtre."
-else
-  echo "Rien de nouveau à télécharger."
-fi
+echo "✅ $n source(s) envoyée(s). Tu peux fermer cette fenêtre."
 read -p "Appuie sur Entrée pour fermer."
