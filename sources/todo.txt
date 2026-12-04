@@ -1,3 +1,9 @@
 # Liste des sources à télécharger (remplie chaque matin par la tâche REPLIK).
 # Format : identifiant | lien | début (s) | fin (s)
 qvema-investisseurs | https://www.youtube.com/watch?v=xPaDjmZfBmM | 0 | 84
+boudjellal-zemmour-mourad | https://www.youtube.com/watch?v=fsGwAhLB5mQ | 0 | 70
+guiraud-police-cannabis | https://www.youtube.com/watch?v=c5WZvw132is | 28 | 95
+melenchon-zemmour-immigration | https://www.youtube.com/watch?v=IBZZAtCeH0k | 840 | 920
+melenchon-zemmour-creolisation | https://www.youtube.com/watch?v=IBZZAtCeH0k | 1740 | 1820
+melenchon-zemmour-violences | https://www.youtube.com/watch?v=IBZZAtCeH0k | 2220 | 2300
+melenchon-zemmour-scandaleux | https://www.youtube.com/watch?v=IBZZAtCeH0k | 2460 | 2540
