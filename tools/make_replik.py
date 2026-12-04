@@ -80,15 +80,15 @@ def logo(d, x, y, size, fg=M, slash=Y):
 def tag_png(spec, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = font(40)
+    f = font(54)
     tw = d.textlength("REPL/K", font=f)
-    d.rounded_rectangle([SAFE_L, SAFE_T, SAFE_L + tw + 40, SAFE_T + 66], 14, fill=K + (255,))
-    logo(d, SAFE_L + 20, SAFE_T + 8, 40)
+    d.rounded_rectangle([SAFE_L, SAFE_T, SAFE_L + tw + 48, SAFE_T + 84], 18, fill=K + (255,))
+    logo(d, SAFE_L + 24, SAFE_T + 8, 54)
     src = "SOURCE · " + spec.get("source", "").upper()
-    fs = font(22, 700)
+    fs = font(30, 700)
     sw = d.textlength(src, font=fs)
-    d.rounded_rectangle([SAFE_L, SAFE_T + 76, SAFE_L + sw + 28, SAFE_T + 112], 9, fill=K + (190,))
-    d.text((SAFE_L + 14, SAFE_T + 82), src, font=fs, fill=Y)
+    d.rounded_rectangle([SAFE_L, SAFE_T + 96, SAFE_L + sw + 32, SAFE_T + 142], 11, fill=K + (200,))
+    d.text((SAFE_L + 16, SAFE_T + 102), src, font=fs, fill=Y)
     img.save(path)
 
 
@@ -119,15 +119,30 @@ def box_text(d, lines, fnt, y, lh, pad=18, bg=K + (225,)):
 
 
 def hook_png(spec, path):
+    # Option B : bande jaune penchée, texte noir, mots-clés jaunes sur bloc noir
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     toks = tokens("« " + spec["hook"] + " »")
-    for size in (64, 58, 52, 46):
+    for size in (86, 78, 70, 62):
         f = font(size)
-        lines = layout(d, toks, f, SAFE_R - SAFE_L - 40)
+        lines = layout(d, toks, f, 740)
         if len(lines) <= 4:
             break
-    box_text(d, lines, f, SAFE_T + 40, int(size * 1.3))
+    lh = int(size * 1.23)
+    top = SAFE_T + 170
+    h = len(lines) * lh + 90
+    d.polygon([(150, top), (990, top), (950, top + h), (110, top + h)], fill=Y + (255,))
+    y = top + 40
+    sp = d.textlength(" ", font=f)
+    for line in lines:
+        x = 175
+        for i, (w, hl, tw) in enumerate(line):
+            if hl:
+                nxt = i + 1 < len(line) and line[i + 1][1]
+                d.rectangle([x - 8, y + 6, x + tw + (sp if nxt else 8), y + lh - 12], fill=K + (255,))
+            d.text((x, y), w, font=f, fill=Y if hl else K)
+            x += tw + sp
+        y += lh
     img.save(path)
 
 
