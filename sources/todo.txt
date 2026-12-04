@@ -1,0 +1,3 @@
+# Liste des sources à télécharger (remplie chaque matin par la tâche REPLIK).
+# Format : identifiant | lien | début (s) | fin (s)
+qvema-investisseurs | https://www.youtube.com/watch?v=xPaDjmZfBmM | 0 | 84

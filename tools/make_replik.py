@@ -279,17 +279,20 @@ def render_base(spec, out):
                            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-shortest", out],
                           stdin=subprocess.PIPE)
-    cap.set(cv2.CAP_PROP_POS_MSEC, t0 * 1000)
-    src_t, fr = t0, None
+    # lecture fluide : ffmpeg décode l'extrait à FPS constant (pas de saut d'images)
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", spec["src"],
+                            "-vf", f"crop={rw}:{rh}:{rx}:{ry},fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                           stdout=subprocess.PIPE)
+    fsize = rw * rh * 3
     held = {}           # dernière image connue de chaque personne
+    fr = None
     for i in range(n):
         t = t0 + i / FPS
-        while src_t <= t or fr is None:
-            ok, f2 = cap.read()
-            if not ok:
-                break
-            fr = f2[ry:ry + rh, rx:rx + rw]
-            src_t = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
+        buf = dec.stdout.read(fsize)
+        if len(buf) == fsize:
+            fr = np.frombuffer(buf, np.uint8).reshape(rh, rw, 3)
+        if fr is None:
+            break
         si = min(int((t - t0) / 0.25), len(smooth) - 1)
         st = smooth[si]
         exact = abs((t - t0) - si * 0.25) < 0.5 / FPS
