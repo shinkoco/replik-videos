@@ -38,3 +38,13 @@ Requêtes utiles : « grandes gueules clash », « TBT9 clash chroniqueurs », �
 
 ## Communication
 Réponse finale = UNE ligne « REPLIK : OK ». Seulement en cas d'erreur ou de gros blocage : 2-3 phrases en français (quoi, et ce que Mathieu doit faire). Cas fréquent : **plus de sources dans la release** → « REPLIK : plus de sources, double-clique sur REPLIK-sources ».
+
+## HUB (https://studiomgi.github.io) — à faire à chaque passage, après la publication
+Écrire `hub/replik.json` dans CE dépôt (format complet : HUB.md de studiomgi/studiomgi.github.io, exemple : hub/tellr.json de TELLR) :
+{"updated": "AAAA-MM-JJTHH:MM+01:00", "date_label": "Samedi 6 décembre", "alerts": [], "channel": {
+  "name": "REPLIK", "headline": [début, fin en gras], "summary": 1-2 phrases,
+  "kpis": [cartes {platform, label, detail, value, unit "vues", bar} : TikTok et YouTube], "followers": {"label": "Abonnés TikTok", "value", "goal": 1000},
+  "today": [{time, platform, title, status "programmé"|"publié"|"échec"}], "upcoming": [{day, text}],
+  "trend": {labels 7 jours, series par plateforme}, "videos": [vidéos publiées avec vues], "notes": [phrases courtes], "analyses": [bilan chaque lundi : {date, title, tag, summary, points, decisions}] }}
+Chiffres via Zernio (analytics_get_analytics / analytics_get_daily_metrics / accounts_get_follower_stats) ou Buffer (metrics), un seul appel par source. JAMAIS de chiffre inventé : null si inconnu.
+SILENCE : `alerts` (préfixées « REPLIK : ») = UNIQUEMENT erreurs et gros blocages non résolus (publication refusée, compte déconnecté, plus de sources). Tout le reste dans `notes`. Relire le fichier avant d'écrire, ne remplacer que les clés mises à jour. Commit + push avec le reste.

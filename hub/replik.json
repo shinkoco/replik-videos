@@ -1,0 +1,40 @@
+{
+ "updated": "2026-12-05T18:10+01:00",
+ "date_label": "Samedi 5 décembre",
+ "alerts": [],
+ "channel": {
+  "name": "REPLIK",
+  "headline": [
+   "REPLIK ",
+   "en lancement"
+  ],
+  "summary": "Premier bilan après le prochain passage de la tâche.",
+  "kpis": [
+   {
+    "platform": "TikTok",
+    "label": "Vues",
+    "detail": "7 derniers jours",
+    "value": null,
+    "unit": "vues",
+    "bar": 0
+   },
+   {
+    "platform": "YouTube",
+    "label": "Vues",
+    "detail": "7 derniers jours",
+    "value": null,
+    "unit": "vues",
+    "bar": 0
+   }
+  ],
+  "followers": {
+   "label": "Abonnés TikTok",
+   "value": null,
+   "goal": 1000
+  },
+  "today": [],
+  "upcoming": [],
+  "notes": [],
+  "analyses": []
+ }
+}
