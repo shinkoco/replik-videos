@@ -2,7 +2,7 @@
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
 # Traite les deux chaînes à la suite : REPLIK (débats FR) puis OUTRATL (débats anglophones)
-for CHAN in replik outratl tellr; do
+for CHAN in replik outratl tellr rush; do
 DIR="$HOME/$CHAN-videos"
 REPO="shinkoco/$CHAN-videos"
 echo ""; echo "===== $(echo $CHAN | tr a-z A-Z) ====="
