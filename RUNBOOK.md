@@ -52,6 +52,3 @@ SILENCE : `alerts` (préfixées « REPLIK : ») = UNIQUEMENT erreurs et gros blo
 
 ## TEST VOLUME (décision de Mathieu du 05/12/2026)
 Du 06/12 au 19/12 : 5 TikTok par jour au lieu de 3 (YouTube inchangé, 2 par jour). La qualité prime : jamais un moment moyen pour remplir un créneau. Le samedi 19/12, ajouter une entrée dans `analyses` du hub : vues moyennes par vidéo avant (04-05/12) et pendant le test, abonnés gagnés, décision garder 5 / revenir à 3 / monter.
-
-## YOUTUBE EN PAUSE (décision de Mathieu du 06/12/2026)
-Un Short d'extrait télé (TMC) de la chaîne RUSH a été bloqué dans le monde entier par Content ID. Les extraits télé de REPLIK courent le même risque : NE PLUS RIEN programmer sur YouTube (canal Buffer 6b12e0638541f09ecb44d2e5) jusqu'à nouvel ordre de Mathieu. TikTok continue normalement.
