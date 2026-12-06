@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T18:10+01:00",
- "date_label": "Samedi 5 décembre",
+ "updated": "2026-12-06T08:20+01:00",
+ "date_label": "Dimanche 6 décembre",
  "alerts": [],
  "channel": {
   "name": "REPLIK",
   "headline": [
    "REPLIK ",
-   "en lancement"
+   "test volume J1"
   ],
-  "summary": "Premier bilan après le prochain passage de la tâche.",
+  "summary": "Premier jour du test volume : 4 TikTok et 2 Shorts programmés. Statistiques pas encore remontées par Zernio.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -32,9 +32,54 @@
    "value": null,
    "goal": 1000
   },
-  "today": [],
-  "upcoming": [],
-  "notes": [],
+  "today": [
+   {
+    "time": "10:00",
+    "platform": "TikTok",
+    "title": "Le fils d'Alex Goude fait son coming out hétéro",
+    "status": "programmé"
+   },
+   {
+    "time": "12:00",
+    "platform": "TikTok",
+    "title": "Salaires : « pas avec 22 ou 25 euros »",
+    "status": "programmé"
+   },
+   {
+    "time": "12:15",
+    "platform": "YouTube",
+    "title": "Salaires : « pas avec 22 ou 25 euros »",
+    "status": "programmé"
+   },
+   {
+    "time": "18:00",
+    "platform": "TikTok",
+    "title": "Malaise sur Franceinfo : « Des malades ! »",
+    "status": "programmé"
+   },
+   {
+    "time": "18:15",
+    "platform": "YouTube",
+    "title": "Malaise sur Franceinfo : « Des malades ! »",
+    "status": "programmé"
+   },
+   {
+    "time": "21:00",
+    "platform": "TikTok",
+    "title": "Polska, Verdez et la Marseillaise",
+    "status": "programmé"
+   }
+  ],
+  "upcoming": [
+   {
+    "day": "Lundi 7",
+    "text": "5 TikTok + 2 Shorts (test volume)"
+   }
+  ],
+  "notes": [
+   "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources du jour.",
+   "Sources Riner, Kassovitz et sapin brûlé écartées (politique / police)."
+  ],
   "analyses": []
  }
 }
