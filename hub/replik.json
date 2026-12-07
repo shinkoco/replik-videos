@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06T08:20+01:00",
- "date_label": "Dimanche 6 décembre",
+ "updated": "2026-12-07T08:15+01:00",
+ "date_label": "Lundi 7 décembre",
  "alerts": [],
  "channel": {
   "name": "REPLIK",
@@ -8,7 +8,7 @@
    "REPLIK ",
    "test volume J1"
   ],
-  "summary": "Premier jour du test volume : 4 TikTok et 2 Shorts programmés. Statistiques pas encore remontées par Zernio.",
+  "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -34,39 +34,39 @@
   },
   "today": [
    {
-    "time": "10:00",
-    "platform": "TikTok",
-    "title": "Le fils d'Alex Goude fait son coming out hétéro",
-    "status": "programmé"
-   },
-   {
     "time": "12:00",
     "platform": "TikTok",
-    "title": "Salaires : « pas avec 22 ou 25 euros »",
+    "title": "Gims : 400 000 € par an ?",
     "status": "programmé"
    },
    {
     "time": "12:15",
     "platform": "YouTube",
-    "title": "Salaires : « pas avec 22 ou 25 euros »",
+    "title": "Gims : 400 000 € par an ?",
+    "status": "programmé"
+   },
+   {
+    "time": "15:00",
+    "platform": "TikTok",
+    "title": "Polska et l'histoire des taxis",
     "status": "programmé"
    },
    {
     "time": "18:00",
     "platform": "TikTok",
-    "title": "Malaise sur Franceinfo : « Des malades ! »",
+    "title": "L'emoji famille supprimé",
     "status": "programmé"
    },
    {
     "time": "18:15",
     "platform": "YouTube",
-    "title": "Malaise sur Franceinfo : « Des malades ! »",
+    "title": "L'emoji famille supprimé",
     "status": "programmé"
    },
    {
     "time": "21:00",
     "platform": "TikTok",
-    "title": "Polska, Verdez et la Marseillaise",
+    "title": "Verdez et le « bureau de Montréal »",
     "status": "programmé"
    }
   ],
@@ -77,9 +77,27 @@
    }
   ],
   "notes": [
-   "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources du jour.",
-   "Sources Riner, Kassovitz et sapin brûlé écartées (politique / police)."
+   "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources restantes.",
+   "Sources écartées : tensions équipe de France (monologue de rumeurs), 50 milliards et couple (trop crus).",
+   "Sources épuisées ajoutées à done.txt : tensions-edf, 50-milliards, couple, verdez-explose, desaccord-chroniqueurs."
   ],
-  "analyses": []
+  "analyses": [
+   {
+    "date": "2026-12-07",
+    "title": "Bilan semaine 1",
+    "tag": "lundi",
+    "summary": "8 TikTok publiés du 04 au 06/12 : 104 647 vues au total, très concentrées sur 2 vidéos (argent / célébrités).",
+    "points": [
+     "Natoo salaire YouTube : 66 983 vues, 15 abonnés.",
+     "Carla Moreau 5-6 M€ : 36 892 vues, 14 abonnés.",
+     "Les 6 autres : entre 14 et 444 vues.",
+     "Le thème argent + célébrité marche nettement mieux que les clashs entre chroniqueurs."
+    ],
+    "decisions": [
+     "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
+     "Test volume maintenu jusqu'au 19/12."
+    ]
+   }
+  ]
  }
 }
