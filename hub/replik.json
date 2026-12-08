@@ -1,103 +1,104 @@
 {
- "updated": "2026-12-07T08:15+01:00",
- "date_label": "Lundi 7 décembre",
- "alerts": [],
- "channel": {
-  "name": "REPLIK",
-  "headline": [
-   "REPLIK ",
-   "test volume J1"
-  ],
-  "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
-  "kpis": [
-   {
-    "platform": "TikTok",
-    "label": "Vues",
-    "detail": "7 derniers jours",
-    "value": null,
-    "unit": "vues",
-    "bar": 0
-   },
-   {
-    "platform": "YouTube",
-    "label": "Vues",
-    "detail": "7 derniers jours",
-    "value": null,
-    "unit": "vues",
-    "bar": 0
-   }
-  ],
-  "followers": {
-   "label": "Abonnés TikTok",
-   "value": null,
-   "goal": 1000
-  },
-  "today": [
-   {
-    "time": "12:00",
-    "platform": "TikTok",
-    "title": "Gims : 400 000 € par an ?",
-    "status": "programmé"
-   },
-   {
-    "time": "12:15",
-    "platform": "YouTube",
-    "title": "Gims : 400 000 € par an ?",
-    "status": "programmé"
-   },
-   {
-    "time": "15:00",
-    "platform": "TikTok",
-    "title": "Polska et l'histoire des taxis",
-    "status": "programmé"
-   },
-   {
-    "time": "18:00",
-    "platform": "TikTok",
-    "title": "L'emoji famille supprimé",
-    "status": "programmé"
-   },
-   {
-    "time": "18:15",
-    "platform": "YouTube",
-    "title": "L'emoji famille supprimé",
-    "status": "programmé"
-   },
-   {
-    "time": "21:00",
-    "platform": "TikTok",
-    "title": "Verdez et le « bureau de Montréal »",
-    "status": "programmé"
-   }
-  ],
-  "upcoming": [
-   {
-    "day": "Lundi 7",
-    "text": "5 TikTok + 2 Shorts (test volume)"
-   }
-  ],
-  "notes": [
-   "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources restantes.",
-   "Sources écartées : tensions équipe de France (monologue de rumeurs), 50 milliards et couple (trop crus).",
-   "Sources épuisées ajoutées à done.txt : tensions-edf, 50-milliards, couple, verdez-explose, desaccord-chroniqueurs."
-  ],
-  "analyses": [
-   {
-    "date": "2026-12-07",
-    "title": "Bilan semaine 1",
-    "tag": "lundi",
-    "summary": "8 TikTok publiés du 04 au 06/12 : 104 647 vues au total, très concentrées sur 2 vidéos (argent / célébrités).",
-    "points": [
-     "Natoo salaire YouTube : 66 983 vues, 15 abonnés.",
-     "Carla Moreau 5-6 M€ : 36 892 vues, 14 abonnés.",
-     "Les 6 autres : entre 14 et 444 vues.",
-     "Le thème argent + célébrité marche nettement mieux que les clashs entre chroniqueurs."
+  "updated": "2026-12-08T08:25+01:00",
+  "date_label": "Mardi 8 décembre",
+  "alerts": [],
+  "channel": {
+    "name": "REPLIK",
+    "headline": [
+      "REPLIK ",
+      "test volume J1"
     ],
-    "decisions": [
-     "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
-     "Test volume maintenu jusqu'au 19/12."
+    "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
+    "kpis": [
+      {
+        "platform": "TikTok",
+        "label": "Vues",
+        "detail": "7 derniers jours",
+        "value": null,
+        "unit": "vues",
+        "bar": 0
+      },
+      {
+        "platform": "YouTube",
+        "label": "Vues",
+        "detail": "7 derniers jours",
+        "value": null,
+        "unit": "vues",
+        "bar": 0
+      }
+    ],
+    "followers": {
+      "label": "Abonnés TikTok",
+      "value": null,
+      "goal": 1000
+    },
+    "today": [
+      {
+        "time": "10:00",
+        "platform": "TikTok",
+        "title": "Polska : « un seul roi »",
+        "status": "programmé"
+      },
+      {
+        "time": "12:00",
+        "platform": "TikTok",
+        "title": "Natoo : 9 millions de vues ?",
+        "status": "programmé"
+      },
+      {
+        "time": "12:15",
+        "platform": "YouTube",
+        "title": "Natoo : 9 millions de vues ?",
+        "status": "programmé"
+      },
+      {
+        "time": "18:00",
+        "platform": "TikTok",
+        "title": "GG : transparence à France TV",
+        "status": "programmé"
+      },
+      {
+        "time": "18:15",
+        "platform": "YouTube",
+        "title": "GG : transparence à France TV",
+        "status": "programmé"
+      },
+      {
+        "time": "21:00",
+        "platform": "TikTok",
+        "title": "Natoo : stars de 12 ans",
+        "status": "programmé"
+      }
+    ],
+    "upcoming": [
+      {
+        "day": "Lundi 7",
+        "text": "5 TikTok + 2 Shorts (test volume)"
+      }
+    ],
+    "notes": [
+      "08/12 : 4 TikTok au lieu de 5 (5e extrait, SMIC sur BFM Business, jugé trop faible : plan entier, image petite). 7 nouveaux débats ajoutés à todo.txt.",
+      "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources restantes.",
+      "Sources écartées : tensions équipe de France (monologue de rumeurs), 50 milliards et couple (trop crus).",
+      "Sources épuisées ajoutées à done.txt : tensions-edf, 50-milliards, couple, verdez-explose, desaccord-chroniqueurs."
+    ],
+    "analyses": [
+      {
+        "date": "2026-12-07",
+        "title": "Bilan semaine 1",
+        "tag": "lundi",
+        "summary": "8 TikTok publiés du 04 au 06/12 : 104 647 vues au total, très concentrées sur 2 vidéos (argent / célébrités).",
+        "points": [
+          "Natoo salaire YouTube : 66 983 vues, 15 abonnés.",
+          "Carla Moreau 5-6 M€ : 36 892 vues, 14 abonnés.",
+          "Les 6 autres : entre 14 et 444 vues.",
+          "Le thème argent + célébrité marche nettement mieux que les clashs entre chroniqueurs."
+        ],
+        "decisions": [
+          "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
+          "Test volume maintenu jusqu'au 19/12."
+        ]
+      }
     ]
-   }
-  ]
- }
+  }
 }
