@@ -18,7 +18,9 @@ have=$(gh release view sources -R "$REPO" --json assets -q '.assets[].name')
 done_list=$(cat sources/done.txt 2>/dev/null)
 mkdir -p /tmp/replik && n=0
 while IFS="|" read -r -u 3 id url start end; do
-  id=$(echo "$id" | xargs); url=$(echo "$url" | xargs); start=$(echo "$start" | xargs); end=$(echo "$end" | xargs)
+  # trim sans xargs (xargs plante sur les apostrophes : « unterminated quote »)
+  tr_(){ printf '%s' "$1" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'; }
+  id=$(tr_ "$id"); url=$(tr_ "$url"); start=$(tr_ "$start"); end=$(tr_ "$end")
   [[ -z "$id" || "$id" == \#* ]] && continue
   grep -qx "$id.mp4" <<<"$have" && continue
   grep -qx "$id" <<<"$done_list" && continue
@@ -31,8 +33,8 @@ while IFS="|" read -r -u 3 id url start end; do
   else
     sect=(--download-sections "*${start}-${end}")
   fi
-  # LOOPR : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
-  ck=(); [ "$CHAN" = "loopr" ] && ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}")
+  # LOOPR, TELLR et PIV : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
+  ck=(); case "$CHAN" in loopr|tellr|piv) ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}");; esac
   if yt-dlp -q --no-warnings "${ck[@]}" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
        --merge-output-format mp4 "${sect[@]}" --write-info-json -o "/tmp/replik/$id.%(ext)s" "$url" && [ -f "$out" ]; then
     gh release upload sources "$out" -R "$REPO" --clobber && n=$((n+1))
