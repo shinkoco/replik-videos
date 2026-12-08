@@ -1,7 +1,7 @@
 #!/bin/bash
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
-# Traite toutes les chaînes à la suite (REPLIK, TELLR, RUSH, PIV, LOOPR)
+# Traite toutes les chaînes à la suite (REPLIK, TELLR, PIV, LOOPR) — RUSH en standby
 for CHAN in replik tellr piv loopr; do
 DIR="$HOME/$CHAN-videos"
 REPO="shinkoco/$CHAN-videos"
@@ -31,7 +31,9 @@ while IFS="|" read -r -u 3 id url start end; do
   else
     sect=(--download-sections "*${start}-${end}")
   fi
-  if yt-dlp -q --no-warnings -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
+  # LOOPR : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
+  ck=(); [ "$CHAN" = "loopr" ] && ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}")
+  if yt-dlp -q --no-warnings "${ck[@]}" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
        --merge-output-format mp4 "${sect[@]}" --write-info-json -o "/tmp/replik/$id.%(ext)s" "$url" && [ -f "$out" ]; then
     gh release upload sources "$out" -R "$REPO" --clobber && n=$((n+1))
     [ -f "/tmp/replik/$id.info.json" ] && gh release upload sources "/tmp/replik/$id.info.json" -R "$REPO" --clobber >/dev/null
