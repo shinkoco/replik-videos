@@ -2,7 +2,7 @@
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
 # Traite toutes les chaînes à la suite (REPLIK, TELLR, RUSH, PIV, LOOPR)
-for CHAN in replik tellr rush piv loopr; do
+for CHAN in replik tellr piv loopr; do
 DIR="$HOME/$CHAN-videos"
 REPO="shinkoco/$CHAN-videos"
 echo ""; echo "===== $(echo $CHAN | tr a-z A-Z) ====="
