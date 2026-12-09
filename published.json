@@ -243,5 +243,57 @@
       "heure": "2026-12-08T21:00",
       "zernio_post": "6b17b05819b0d0e26c9fd9c5"
     }
+  },
+  {
+    "date": "2026-12-09",
+    "source": "gg-black-friday",
+    "passage": [
+      349.0,
+      422.5
+    ],
+    "slug": "gg-bf-promos",
+    "tiktok": {
+      "heure": "2026-12-09T12:00",
+      "zernio_post": "6b18f35c79032a625814a382"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "source": "rtl-patrons-salaires",
+    "passage": [
+      65.5,
+      139.5
+    ],
+    "slug": "rtl-patrons-bas",
+    "tiktok": {
+      "heure": "2026-12-09T15:00",
+      "zernio_post": "6b18f35e1d00d44c238f7fa2"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "source": "gg-controleur-sncf",
+    "passage": [
+      200.5,
+      262.4
+    ],
+    "slug": "gg-sncf-sadiques",
+    "tiktok": {
+      "heure": "2026-12-09T18:00",
+      "zernio_post": "6b18f3601d24a1cc6d12a29b"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "source": "rtl-patrons-salaires",
+    "passage": [
+      392.0,
+      464.5
+    ],
+    "slug": "rtl-patrons-defense",
+    "tiktok": {
+      "heure": "2026-12-09T21:00",
+      "zernio_post": "6b18f36158aafb17406c27ae"
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08T08:25+01:00",
-  "date_label": "Mardi 8 décembre",
+  "updated": "2026-12-09T07:30+01:00",
+  "date_label": "Mercredi 9 décembre",
   "alerts": [],
   "channel": {
     "name": "REPLIK",
@@ -34,39 +34,27 @@
     },
     "today": [
       {
-        "time": "10:00",
-        "platform": "TikTok",
-        "title": "Polska : « un seul roi »",
-        "status": "programmé"
-      },
-      {
         "time": "12:00",
         "platform": "TikTok",
-        "title": "Natoo : 9 millions de vues ?",
+        "title": "Black Friday : vraies ou fausses promos ?",
         "status": "programmé"
       },
       {
-        "time": "12:15",
-        "platform": "YouTube",
-        "title": "Natoo : 9 millions de vues ?",
+        "time": "15:00",
+        "platform": "TikTok",
+        "title": "Salaires des patrons : le vrai problème en bas",
         "status": "programmé"
       },
       {
         "time": "18:00",
         "platform": "TikTok",
-        "title": "GG : transparence à France TV",
-        "status": "programmé"
-      },
-      {
-        "time": "18:15",
-        "platform": "YouTube",
-        "title": "GG : transparence à France TV",
+        "title": "SNCF : 150 000 € et directeurs juridiques « sadiques »",
         "status": "programmé"
       },
       {
         "time": "21:00",
         "platform": "TikTok",
-        "title": "Natoo : stars de 12 ans",
+        "title": "Taxer les grands patrons ? « Ils vont partir ailleurs »",
         "status": "programmé"
       }
     ],
@@ -77,10 +65,9 @@
       }
     ],
     "notes": [
-      "08/12 : 4 TikTok au lieu de 5 (5e extrait, SMIC sur BFM Business, jugé trop faible : plan entier, image petite). 7 nouveaux débats ajoutés à todo.txt.",
-      "4 vidéos au lieu de 5 : pas de 5e moment assez fort dans les sources restantes.",
-      "Sources écartées : tensions équipe de France (monologue de rumeurs), 50 milliards et couple (trop crus).",
-      "Sources épuisées ajoutées à done.txt : tensions-edf, 50-milliards, couple, verdez-explose, desaccord-chroniqueurs."
+      "4 vidéos au lieu de 5 : la source « semaine 32 h » était corrompue (flux AV1 illisible) et les autres moments restants étaient faibles ou trop politiques.",
+      "YouTube en pause depuis le 08/12 (risque de strike).",
+      "Peu de sources exploitables restent dans la release : lancer REPLIK-sources (Mac) avant le prochain passage."
     ],
     "analyses": [
       {

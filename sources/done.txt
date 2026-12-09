@@ -32,3 +32,9 @@ tbt9-castaldi-lecoeuvre
 tbt9-polska-verdez-full
 gg-malaise-franceinfo
 bfmbiz-salaires-lechypre
+gg-black-friday
+rtl-patrons-salaires
+gg-controleur-sncf
+tbt9-semaine-32h
+tbt9-raymond-piege
+tbt9-hanouna-recadre-verdez
