@@ -33,15 +33,15 @@ while IFS="|" read -r -u 3 id url start end; do
   else
     sect=(--download-sections "*${start}-${end}")
   fi
-  # LOOPR, TELLR et PIV : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
-  ck=(); case "$CHAN" in loopr|tellr|piv) ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}");; esac
+  # Toutes les chaînes : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
+  ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}")
   if yt-dlp -q --no-warnings "${ck[@]}" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" \
        --merge-output-format mp4 "${sect[@]}" --write-info-json -o "/tmp/replik/$id.%(ext)s" "$url" && [ -f "$out" ]; then
     gh release upload sources "$out" -R "$REPO" --clobber && n=$((n+1))
     [ -f "/tmp/replik/$id.info.json" ] && gh release upload sources "/tmp/replik/$id.info.json" -R "$REPO" --clobber >/dev/null
     rm -f "$out" "/tmp/replik/$id.info.json"
   else
-    echo "   ⚠️  échec (vidéo trop longue ou indisponible), on passe au suivant"
+    echo "   ⚠️  échec (blocage YouTube anti-robot, vidéo > 25 min ou indisponible). Vérifie que Chrome est connecté à YouTube (ou SRC_BROWSER=safari/firefox), on passe au suivant"
   fi
 done 3< sources/todo.txt
 echo "✅ $(echo $CHAN | tr a-z A-Z) : $n source(s) envoyée(s)."
