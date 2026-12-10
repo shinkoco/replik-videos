@@ -38,3 +38,6 @@ gg-controleur-sncf
 tbt9-semaine-32h
 tbt9-raymond-piege
 tbt9-hanouna-recadre-verdez
+gg-moins-travailler-full
+gg-riolo-afterfoot
+onpc-natoo-argent-full

@@ -1,91 +1,93 @@
 {
-  "updated": "2026-12-09T07:30+01:00",
-  "date_label": "Mercredi 9 décembre",
-  "alerts": [],
-  "channel": {
-    "name": "REPLIK",
-    "headline": [
-      "REPLIK ",
-      "test volume J1"
+ "updated": "2026-12-10T08:40+01:00",
+ "date_label": "Jeudi 10 décembre",
+ "alerts": [
+  "REPLIK : plus de sources dans la release, double-clique sur REPLIK-sources (Mac) avant demain."
+ ],
+ "channel": {
+  "name": "REPLIK",
+  "headline": [
+   "REPLIK ",
+   "test volume J1"
+  ],
+  "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
+  "kpis": [
+   {
+    "platform": "TikTok",
+    "label": "Vues",
+    "detail": "7 derniers jours",
+    "value": null,
+    "unit": "vues",
+    "bar": 0
+   },
+   {
+    "platform": "YouTube",
+    "label": "Vues",
+    "detail": "7 derniers jours",
+    "value": null,
+    "unit": "vues",
+    "bar": 0
+   }
+  ],
+  "followers": {
+   "label": "Abonnés TikTok",
+   "value": null,
+   "goal": 1000
+  },
+  "today": [
+   {
+    "time": "10:00",
+    "platform": "TikTok",
+    "title": "Vos avancées sociales, c'est toujours moins travailler",
+    "status": "programmé"
+   },
+   {
+    "time": "12:00",
+    "platform": "TikTok",
+    "title": "Un patron de supermarché : les syndicats servent à rien",
+    "status": "programmé"
+   },
+   {
+    "time": "15:00",
+    "platform": "TikTok",
+    "title": "After Foot : le réalisateur coupe le micro de Riolo",
+    "status": "programmé"
+   },
+   {
+    "time": "18:00",
+    "platform": "TikTok",
+    "title": "Natoo « déjà vieille » à 30 ans",
+    "status": "programmé"
+   }
+  ],
+  "upcoming": [
+   {
+    "day": "Lundi 7",
+    "text": "5 TikTok + 2 Shorts (test volume)"
+   }
+  ],
+  "notes": [
+   "4 vidéos au lieu de 5 : les dernières sources de la release ne contenaient plus d'autre moment fort.",
+   "YouTube en pause depuis le 08/12 (risque de strike).",
+   "8 nouveaux débats ajoutés à todo.txt (jeudi 10/12)."
+  ],
+  "analyses": [
+   {
+    "date": "2026-12-07",
+    "title": "Bilan semaine 1",
+    "tag": "lundi",
+    "summary": "8 TikTok publiés du 04 au 06/12 : 104 647 vues au total, très concentrées sur 2 vidéos (argent / célébrités).",
+    "points": [
+     "Natoo salaire YouTube : 66 983 vues, 15 abonnés.",
+     "Carla Moreau 5-6 M€ : 36 892 vues, 14 abonnés.",
+     "Les 6 autres : entre 14 et 444 vues.",
+     "Le thème argent + célébrité marche nettement mieux que les clashs entre chroniqueurs."
     ],
-    "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
-    "kpis": [
-      {
-        "platform": "TikTok",
-        "label": "Vues",
-        "detail": "7 derniers jours",
-        "value": null,
-        "unit": "vues",
-        "bar": 0
-      },
-      {
-        "platform": "YouTube",
-        "label": "Vues",
-        "detail": "7 derniers jours",
-        "value": null,
-        "unit": "vues",
-        "bar": 0
-      }
-    ],
-    "followers": {
-      "label": "Abonnés TikTok",
-      "value": null,
-      "goal": 1000
-    },
-    "today": [
-      {
-        "time": "12:00",
-        "platform": "TikTok",
-        "title": "Black Friday : vraies ou fausses promos ?",
-        "status": "programmé"
-      },
-      {
-        "time": "15:00",
-        "platform": "TikTok",
-        "title": "Salaires des patrons : le vrai problème en bas",
-        "status": "programmé"
-      },
-      {
-        "time": "18:00",
-        "platform": "TikTok",
-        "title": "SNCF : 150 000 € et directeurs juridiques « sadiques »",
-        "status": "programmé"
-      },
-      {
-        "time": "21:00",
-        "platform": "TikTok",
-        "title": "Taxer les grands patrons ? « Ils vont partir ailleurs »",
-        "status": "programmé"
-      }
-    ],
-    "upcoming": [
-      {
-        "day": "Lundi 7",
-        "text": "5 TikTok + 2 Shorts (test volume)"
-      }
-    ],
-    "notes": [
-      "4 vidéos au lieu de 5 : la source « semaine 32 h » était corrompue (flux AV1 illisible) et les autres moments restants étaient faibles ou trop politiques.",
-      "YouTube en pause depuis le 08/12 (risque de strike).",
-      "Peu de sources exploitables restent dans la release : lancer REPLIK-sources (Mac) avant le prochain passage."
-    ],
-    "analyses": [
-      {
-        "date": "2026-12-07",
-        "title": "Bilan semaine 1",
-        "tag": "lundi",
-        "summary": "8 TikTok publiés du 04 au 06/12 : 104 647 vues au total, très concentrées sur 2 vidéos (argent / célébrités).",
-        "points": [
-          "Natoo salaire YouTube : 66 983 vues, 15 abonnés.",
-          "Carla Moreau 5-6 M€ : 36 892 vues, 14 abonnés.",
-          "Les 6 autres : entre 14 et 444 vues.",
-          "Le thème argent + célébrité marche nettement mieux que les clashs entre chroniqueurs."
-        ],
-        "decisions": [
-          "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
-          "Test volume maintenu jusqu'au 19/12."
-        ]
-      }
+    "decisions": [
+     "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
+     "Test volume maintenu jusqu'au 19/12."
     ]
-  }
+   }
+  ]
+ }
 }

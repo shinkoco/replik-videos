@@ -1,299 +1,351 @@
 [
-  {
-    "date": "2026-12-04",
-    "source": "tbt9-carla-salaire",
-    "passage": [
-      29.7,
-      93.5
-    ],
-    "slug": "carla-moreau-salaire",
-    "tiktok": {
-      "heure": "2026-12-04T20:30",
-      "zernio_post": "6b1307db65d6a0362775b980"
-    },
-    "youtube": {
-      "heure": "2026-12-04T20:45",
-      "buffer_post": "6b1307e26a4ff8487fa51bc5"
-    },
-    "note": "vidéo de lancement publiée par la conversation de mise en place"
+ {
+  "date": "2026-12-04",
+  "source": "tbt9-carla-salaire",
+  "passage": [
+   29.7,
+   93.5
+  ],
+  "slug": "carla-moreau-salaire",
+  "tiktok": {
+   "heure": "2026-12-04T20:30",
+   "zernio_post": "6b1307db65d6a0362775b980"
   },
-  {
-    "date": "2026-12-05",
-    "source": "onpc-natoo-argent-full",
-    "passage": [
-      701.0,
-      783.9
-    ],
-    "slug": "natoo-salaire-youtube",
-    "tiktok": {
-      "heure": "2026-12-05T12:00",
-      "zernio_post": "6b13b6588794a19c82032f6d"
-    },
-    "youtube": {
-      "heure": "2026-12-05T12:15",
-      "buffer_post": "6b13b668eaa13026b6493e88"
-    }
+  "youtube": {
+   "heure": "2026-12-04T20:45",
+   "buffer_post": "6b1307e26a4ff8487fa51bc5"
   },
-  {
-    "date": "2026-12-05",
-    "source": "tbt9-desaccord-chroniqueurs-full",
-    "passage": [
-      236.7,
-      314.8
-    ],
-    "slug": "pere-noel-sexiste",
-    "tiktok": {
-      "heure": "2026-12-05T18:00",
-      "zernio_post": "6b13b667daf28d3a0f166a0d"
-    },
-    "youtube": {
-      "heure": "2026-12-05T18:15",
-      "buffer_post": "6b13b669791eaf0af25d40c5"
-    }
+  "note": "vidéo de lancement publiée par la conversation de mise en place"
+ },
+ {
+  "date": "2026-12-05",
+  "source": "onpc-natoo-argent-full",
+  "passage": [
+   701.0,
+   783.9
+  ],
+  "slug": "natoo-salaire-youtube",
+  "tiktok": {
+   "heure": "2026-12-05T12:00",
+   "zernio_post": "6b13b6588794a19c82032f6d"
   },
-  {
-    "date": "2026-12-05",
-    "source": "gg-moins-travailler-full",
-    "passage": [
-      644.2,
-      727.3
-    ],
-    "slug": "cgt-dimanche",
-    "tiktok": {
-      "heure": "2026-12-05T21:00",
-      "zernio_post": "6b13b667daf28d3a0f166a13"
-    }
-  },
-  {
-    "date": "2026-12-06",
-    "source": "tbt9-couple-chroniqueurs",
-    "passage": [
-      455.1,
-      517.0
-    ],
-    "slug": "fils-hetero",
-    "tiktok": {
-      "heure": "2026-12-06T10:00",
-      "zernio_post": "6b150c187caeb0b9c068d9f0"
-    }
-  },
-  {
-    "date": "2026-12-06",
-    "source": "bfmbiz-salaires-lechypre",
-    "passage": [
-      147.0,
-      217.2
-    ],
-    "slug": "salaires-bonneteau",
-    "tiktok": {
-      "heure": "2026-12-06T12:00",
-      "zernio_post": "6b150c29624ac4562411754e"
-    },
-    "youtube": {
-      "heure": "2026-12-06T12:15",
-      "buffer_post": "6b150c2b1835e1e9e926f681"
-    }
-  },
-  {
-    "date": "2026-12-06",
-    "source": "gg-malaise-franceinfo",
-    "passage": [
-      49.0,
-      116.9
-    ],
-    "slug": "malaise-franceinfo",
-    "tiktok": {
-      "heure": "2026-12-06T18:00",
-      "zernio_post": "6b150c2a7caeb0b9c068da4f"
-    },
-    "youtube": {
-      "heure": "2026-12-06T18:15",
-      "buffer_post": "6b150c2c8f3fff7d72cba22b"
-    }
-  },
-  {
-    "date": "2026-12-06",
-    "source": "tbt9-hanouna-agace-polska",
-    "passage": [
-      86.0,
-      165.2
-    ],
-    "slug": "marseillaise-polska",
-    "tiktok": {
-      "heure": "2026-12-06T21:00",
-      "zernio_post": "6b150c2b624ac45624117553"
-    }
-  },
-  {
-    "date": "2026-12-07",
-    "source": "tbt9-castaldi-lecoeuvre",
-    "passage": [
-      61.4,
-      146.0
-    ],
-    "slug": "gims-50-millions",
-    "tiktok": {
-      "heure": "2026-12-07T12:00",
-      "zernio_post": "6b165c0986acf133c751fae7"
-    },
-    "youtube": {
-      "heure": "2026-12-07T12:15",
-      "buffer_post": "6b165c1d171fd13e2f7593a3"
-    }
-  },
-  {
-    "date": "2026-12-07",
-    "source": "tbt9-polska-verdez-full",
-    "passage": [
-      106.5,
-      167.3
-    ],
-    "slug": "polska-taxis",
-    "tiktok": {
-      "heure": "2026-12-07T15:00",
-      "zernio_post": "6b165c1b5750f874c95fc45b"
-    }
-  },
-  {
-    "date": "2026-12-07",
-    "source": "tbt9-desaccord-chroniqueurs-full",
-    "passage": [
-      13.5,
-      98.5
-    ],
-    "slug": "emoji-famille",
-    "tiktok": {
-      "heure": "2026-12-07T18:00",
-      "zernio_post": "6b165c1c2e745aab3046c2a7"
-    },
-    "youtube": {
-      "heure": "2026-12-07T18:15",
-      "buffer_post": "6b165c1e171fd13e2f7593f9"
-    }
-  },
-  {
-    "date": "2026-12-07",
-    "source": "tbt9-verdez-explose-full",
-    "passage": [
-      147.5,
-      212.0
-    ],
-    "slug": "verdez-montreal",
-    "tiktok": {
-      "heure": "2026-12-07T21:00",
-      "zernio_post": "6b165c1c2e745aab3046c2ac"
-    }
-  },
-  {
-    "date": "2026-12-08",
-    "source": "tbt9-polska-verdez-full",
-    "passage": [
-      278.2,
-      339.0
-    ],
-    "slug": "polska-reine",
-    "tiktok": {
-      "heure": "2026-12-08T10:00",
-      "zernio_post": "6b17b04d19b0d0e26c9fd98f"
-    }
-  },
-  {
-    "date": "2026-12-08",
-    "source": "onpc-natoo-argent-full",
-    "passage": [
-      559.3,
-      640.5
-    ],
-    "slug": "natoo-9-millions",
-    "tiktok": {
-      "heure": "2026-12-08T12:00",
-      "zernio_post": "6b17b0572cf89d4884ecac48"
-    },
-    "youtube": {
-      "heure": "2026-12-08T12:15",
-      "buffer_post": "6b17b060ee2d0d4882203b53"
-    }
-  },
-  {
-    "date": "2026-12-08",
-    "source": "gg-malaise-franceinfo",
-    "passage": [
-      184.3,
-      263.5
-    ],
-    "slug": "gg-transparence",
-    "tiktok": {
-      "heure": "2026-12-08T18:00",
-      "zernio_post": "6b17b0582cf89d4884ecac4e"
-    },
-    "youtube": {
-      "heure": "2026-12-08T18:15",
-      "buffer_post": "6b17b061eec48920d0f7861a"
-    }
-  },
-  {
-    "date": "2026-12-08",
-    "source": "onpc-natoo-argent-full",
-    "passage": [
-      412.4,
-      495.6
-    ],
-    "slug": "natoo-gamines",
-    "tiktok": {
-      "heure": "2026-12-08T21:00",
-      "zernio_post": "6b17b05819b0d0e26c9fd9c5"
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "source": "gg-black-friday",
-    "passage": [
-      349.0,
-      422.5
-    ],
-    "slug": "gg-bf-promos",
-    "tiktok": {
-      "heure": "2026-12-09T12:00",
-      "zernio_post": "6b18f35c79032a625814a382"
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "source": "rtl-patrons-salaires",
-    "passage": [
-      65.5,
-      139.5
-    ],
-    "slug": "rtl-patrons-bas",
-    "tiktok": {
-      "heure": "2026-12-09T15:00",
-      "zernio_post": "6b18f35e1d00d44c238f7fa2"
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "source": "gg-controleur-sncf",
-    "passage": [
-      200.5,
-      262.4
-    ],
-    "slug": "gg-sncf-sadiques",
-    "tiktok": {
-      "heure": "2026-12-09T18:00",
-      "zernio_post": "6b18f3601d24a1cc6d12a29b"
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "source": "rtl-patrons-salaires",
-    "passage": [
-      392.0,
-      464.5
-    ],
-    "slug": "rtl-patrons-defense",
-    "tiktok": {
-      "heure": "2026-12-09T21:00",
-      "zernio_post": "6b18f36158aafb17406c27ae"
-    }
+  "youtube": {
+   "heure": "2026-12-05T12:15",
+   "buffer_post": "6b13b668eaa13026b6493e88"
   }
+ },
+ {
+  "date": "2026-12-05",
+  "source": "tbt9-desaccord-chroniqueurs-full",
+  "passage": [
+   236.7,
+   314.8
+  ],
+  "slug": "pere-noel-sexiste",
+  "tiktok": {
+   "heure": "2026-12-05T18:00",
+   "zernio_post": "6b13b667daf28d3a0f166a0d"
+  },
+  "youtube": {
+   "heure": "2026-12-05T18:15",
+   "buffer_post": "6b13b669791eaf0af25d40c5"
+  }
+ },
+ {
+  "date": "2026-12-05",
+  "source": "gg-moins-travailler-full",
+  "passage": [
+   644.2,
+   727.3
+  ],
+  "slug": "cgt-dimanche",
+  "tiktok": {
+   "heure": "2026-12-05T21:00",
+   "zernio_post": "6b13b667daf28d3a0f166a13"
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "source": "tbt9-couple-chroniqueurs",
+  "passage": [
+   455.1,
+   517.0
+  ],
+  "slug": "fils-hetero",
+  "tiktok": {
+   "heure": "2026-12-06T10:00",
+   "zernio_post": "6b150c187caeb0b9c068d9f0"
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "source": "bfmbiz-salaires-lechypre",
+  "passage": [
+   147.0,
+   217.2
+  ],
+  "slug": "salaires-bonneteau",
+  "tiktok": {
+   "heure": "2026-12-06T12:00",
+   "zernio_post": "6b150c29624ac4562411754e"
+  },
+  "youtube": {
+   "heure": "2026-12-06T12:15",
+   "buffer_post": "6b150c2b1835e1e9e926f681"
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "source": "gg-malaise-franceinfo",
+  "passage": [
+   49.0,
+   116.9
+  ],
+  "slug": "malaise-franceinfo",
+  "tiktok": {
+   "heure": "2026-12-06T18:00",
+   "zernio_post": "6b150c2a7caeb0b9c068da4f"
+  },
+  "youtube": {
+   "heure": "2026-12-06T18:15",
+   "buffer_post": "6b150c2c8f3fff7d72cba22b"
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "source": "tbt9-hanouna-agace-polska",
+  "passage": [
+   86.0,
+   165.2
+  ],
+  "slug": "marseillaise-polska",
+  "tiktok": {
+   "heure": "2026-12-06T21:00",
+   "zernio_post": "6b150c2b624ac45624117553"
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "source": "tbt9-castaldi-lecoeuvre",
+  "passage": [
+   61.4,
+   146.0
+  ],
+  "slug": "gims-50-millions",
+  "tiktok": {
+   "heure": "2026-12-07T12:00",
+   "zernio_post": "6b165c0986acf133c751fae7"
+  },
+  "youtube": {
+   "heure": "2026-12-07T12:15",
+   "buffer_post": "6b165c1d171fd13e2f7593a3"
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "source": "tbt9-polska-verdez-full",
+  "passage": [
+   106.5,
+   167.3
+  ],
+  "slug": "polska-taxis",
+  "tiktok": {
+   "heure": "2026-12-07T15:00",
+   "zernio_post": "6b165c1b5750f874c95fc45b"
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "source": "tbt9-desaccord-chroniqueurs-full",
+  "passage": [
+   13.5,
+   98.5
+  ],
+  "slug": "emoji-famille",
+  "tiktok": {
+   "heure": "2026-12-07T18:00",
+   "zernio_post": "6b165c1c2e745aab3046c2a7"
+  },
+  "youtube": {
+   "heure": "2026-12-07T18:15",
+   "buffer_post": "6b165c1e171fd13e2f7593f9"
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "source": "tbt9-verdez-explose-full",
+  "passage": [
+   147.5,
+   212.0
+  ],
+  "slug": "verdez-montreal",
+  "tiktok": {
+   "heure": "2026-12-07T21:00",
+   "zernio_post": "6b165c1c2e745aab3046c2ac"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "source": "tbt9-polska-verdez-full",
+  "passage": [
+   278.2,
+   339.0
+  ],
+  "slug": "polska-reine",
+  "tiktok": {
+   "heure": "2026-12-08T10:00",
+   "zernio_post": "6b17b04d19b0d0e26c9fd98f"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "source": "onpc-natoo-argent-full",
+  "passage": [
+   559.3,
+   640.5
+  ],
+  "slug": "natoo-9-millions",
+  "tiktok": {
+   "heure": "2026-12-08T12:00",
+   "zernio_post": "6b17b0572cf89d4884ecac48"
+  },
+  "youtube": {
+   "heure": "2026-12-08T12:15",
+   "buffer_post": "6b17b060ee2d0d4882203b53"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "source": "gg-malaise-franceinfo",
+  "passage": [
+   184.3,
+   263.5
+  ],
+  "slug": "gg-transparence",
+  "tiktok": {
+   "heure": "2026-12-08T18:00",
+   "zernio_post": "6b17b0582cf89d4884ecac4e"
+  },
+  "youtube": {
+   "heure": "2026-12-08T18:15",
+   "buffer_post": "6b17b061eec48920d0f7861a"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "source": "onpc-natoo-argent-full",
+  "passage": [
+   412.4,
+   495.6
+  ],
+  "slug": "natoo-gamines",
+  "tiktok": {
+   "heure": "2026-12-08T21:00",
+   "zernio_post": "6b17b05819b0d0e26c9fd9c5"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "source": "gg-black-friday",
+  "passage": [
+   349.0,
+   422.5
+  ],
+  "slug": "gg-bf-promos",
+  "tiktok": {
+   "heure": "2026-12-09T12:00",
+   "zernio_post": "6b18f35c79032a625814a382"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "source": "rtl-patrons-salaires",
+  "passage": [
+   65.5,
+   139.5
+  ],
+  "slug": "rtl-patrons-bas",
+  "tiktok": {
+   "heure": "2026-12-09T15:00",
+   "zernio_post": "6b18f35e1d00d44c238f7fa2"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "source": "gg-controleur-sncf",
+  "passage": [
+   200.5,
+   262.4
+  ],
+  "slug": "gg-sncf-sadiques",
+  "tiktok": {
+   "heure": "2026-12-09T18:00",
+   "zernio_post": "6b18f3601d24a1cc6d12a29b"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "source": "rtl-patrons-salaires",
+  "passage": [
+   392.0,
+   464.5
+  ],
+  "slug": "rtl-patrons-defense",
+  "tiktok": {
+   "heure": "2026-12-09T21:00",
+   "zernio_post": "6b18f36158aafb17406c27ae"
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "source": "gg-moins-travailler-full",
+  "passage": [
+   787.2,
+   859.8
+  ],
+  "slug": "moins-travailler-avancees",
+  "tiktok": {
+   "heure": "2026-12-10T10:00",
+   "zernio_post": "6b1a4305a84c81c787c8562d"
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "source": "gg-moins-travailler-full",
+  "passage": [
+   128.0,
+   205.6
+  ],
+  "slug": "syndicats-servent-a-rien",
+  "tiktok": {
+   "heure": "2026-12-10T12:00",
+   "zernio_post": "6b1a43158cf67734a32fbba3"
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "source": "gg-riolo-afterfoot",
+  "passage": [
+   293.0,
+   352.6
+  ],
+  "slug": "riolo-micro-coupe",
+  "tiktok": {
+   "heure": "2026-12-10T15:00",
+   "zernio_post": "6b1a43177d42942a42299860"
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "source": "onpc-natoo-argent-full",
+  "passage": [
+   245.0,
+   314.9
+  ],
+  "slug": "natoo-vieillir",
+  "tiktok": {
+   "heure": "2026-12-10T18:00",
+   "zernio_post": "6b1a43195ab517bf46b7db07"
+  }
+ }
 ]
