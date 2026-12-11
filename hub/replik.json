@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T08:40+01:00",
- "date_label": "Jeudi 10 décembre",
+ "updated": "2026-12-11T08:35+01:00",
+ "date_label": "Vendredi 11 décembre",
  "alerts": [
   "REPLIK : plus de sources dans la release, double-clique sur REPLIK-sources (Mac) avant demain."
  ],
@@ -38,25 +38,25 @@
    {
     "time": "10:00",
     "platform": "TikTok",
-    "title": "Vos avancées sociales, c'est toujours moins travailler",
+    "title": "Tu démissionnes",
     "status": "programmé"
    },
    {
     "time": "12:00",
     "platform": "TikTok",
-    "title": "Un patron de supermarché : les syndicats servent à rien",
+    "title": "Retraités : foutez-leur la paix",
     "status": "programmé"
    },
    {
     "time": "15:00",
     "platform": "TikTok",
-    "title": "After Foot : le réalisateur coupe le micro de Riolo",
+    "title": "SMIC +24 € : des miettes",
     "status": "programmé"
    },
    {
     "time": "18:00",
     "platform": "TikTok",
-    "title": "Natoo « déjà vieille » à 30 ans",
+    "title": "Taxée à 2000 €",
     "status": "programmé"
    }
   ],
@@ -67,8 +67,9 @@
    }
   ],
   "notes": [
+   "YouTube en pause depuis le 08/12.",
+   "11/12 : 4 TikTok au lieu de 5 (5e passage trop faible).",
    "4 vidéos au lieu de 5 : les dernières sources de la release ne contenaient plus d'autre moment fort.",
-   "YouTube en pause depuis le 08/12 (risque de strike).",
    "8 nouveaux débats ajoutés à todo.txt (jeudi 10/12)."
   ],
   "analyses": [

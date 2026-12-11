@@ -41,3 +41,5 @@ tbt9-hanouna-recadre-verdez
 gg-moins-travailler-full
 gg-riolo-afterfoot
 onpc-natoo-argent-full
+gg-smic-24-euros
+gg-smic-2000-metier

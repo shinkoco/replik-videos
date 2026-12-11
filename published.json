@@ -347,5 +347,57 @@
    "heure": "2026-12-10T18:00",
    "zernio_post": "6b1a43195ab517bf46b7db07"
   }
+ },
+ {
+  "date": "2026-12-11",
+  "source": "gg-gerant-demission",
+  "passage": [
+   224,
+   299.5
+  ],
+  "slug": "gg-demissionnes",
+  "tiktok": {
+   "heure": "2026-12-11T10:00",
+   "zernio_post": "6b1b97cc161053b3dd8f7531"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "source": "gg-retraites-abattement",
+  "passage": [
+   667,
+   742.5
+  ],
+  "slug": "gg-retraites-paix",
+  "tiktok": {
+   "heure": "2026-12-11T12:00",
+   "zernio_post": "6b1b97d56a7fb5496e426321"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "source": "gg-smic-24-euros",
+  "passage": [
+   147,
+   222
+  ],
+  "slug": "gg-smic-miettes",
+  "tiktok": {
+   "heure": "2026-12-11T15:00",
+   "zernio_post": "6b1b97d6c71311a223ced3de"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "source": "gg-smic-2000-metier",
+  "passage": [
+   664,
+   745.5
+  ],
+  "slug": "gg-smic-taxee",
+  "tiktok": {
+   "heure": "2026-12-11T18:00",
+   "zernio_post": "6b1b97d86a7fb5496e426337"
+  }
  }
 ]
