@@ -399,5 +399,57 @@
    "heure": "2026-12-11T18:00",
    "zernio_post": "6b1b97d86a7fb5496e426337"
   }
+ },
+ {
+  "date": "2026-12-12",
+  "source": "gg-gerant-demission",
+  "passage": [
+   409.1,
+   491.0
+  ],
+  "slug": "gg-arrets-genz",
+  "tiktok": {
+   "heure": "2026-12-12T10:00",
+   "zernio_post": "6b1ce538de7f43e8a2553a2f"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "source": "gg-gerant-demission",
+  "passage": [
+   514.9,
+   598.4
+  ],
+  "slug": "gg-genou-luxe",
+  "tiktok": {
+   "heure": "2026-12-12T12:00",
+   "zernio_post": "6b1ce53accb6ebac1ab513b8"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "source": "gg-retraites-abattement",
+  "passage": [
+   821.4,
+   904.4
+  ],
+  "slug": "gg-taper-retraites",
+  "tiktok": {
+   "heure": "2026-12-12T15:00",
+   "zernio_post": "6b1ce53bccb6ebac1ab513c2"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "source": "gg-retraites-abattement",
+  "passage": [
+   462.1,
+   538.6
+  ],
+  "slug": "gg-depenses-inutiles",
+  "tiktok": {
+   "heure": "2026-12-12T18:00",
+   "zernio_post": "6b1ce53c7418c12003e7e213"
+  }
  }
 ]

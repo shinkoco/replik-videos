@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-11T08:35+01:00",
- "date_label": "Vendredi 11 décembre",
+ "updated": "2026-12-12T08:15+01:00",
+ "date_label": "Samedi 12 décembre",
  "alerts": [
-  "REPLIK : plus de sources dans la release, double-clique sur REPLIK-sources (Mac) avant demain."
+  "REPLIK : plus de sources dans la release, double-clique sur REPLIK-sources (Mac) aujourd'hui pour les vidéos de demain."
  ],
  "channel": {
   "name": "REPLIK",
   "headline": [
    "REPLIK ",
-   "test volume J1"
+   "82 abonnés TikTok"
   ],
-  "summary": "4 TikTok et 2 Shorts programmés aujourd'hui. Natoo (67 000 vues) et Carla Moreau (37 000) restent les locomotives.",
+  "summary": "4 TikTok programmés aujourd'hui. La vidéo Natoo (107 000 vues) reste la locomotive ; l'emoji famille atteint 14 000 vues.",
   "kpis": [
    {
     "platform": "TikTok",
     "label": "Vues",
-    "detail": "7 derniers jours",
-    "value": null,
+    "detail": "vidéos publiées depuis le 05/12",
+    "value": 132512,
     "unit": "vues",
-    "bar": 0
+    "bar": 1
    },
    {
     "platform": "YouTube",
     "label": "Vues",
-    "detail": "7 derniers jours",
+    "detail": "en pause depuis le 08/12",
     "value": null,
     "unit": "vues",
     "bar": 0
@@ -31,46 +31,45 @@
   ],
   "followers": {
    "label": "Abonnés TikTok",
-   "value": null,
+   "value": 82,
    "goal": 1000
   },
   "today": [
    {
     "time": "10:00",
     "platform": "TikTok",
-    "title": "Tu démissionnes",
+    "title": "Gen Z et arrêts maladie",
     "status": "programmé"
    },
    {
     "time": "12:00",
     "platform": "TikTok",
-    "title": "Retraités : foutez-leur la paix",
+    "title": "Au travail avec un genou luxé",
     "status": "programmé"
    },
    {
     "time": "15:00",
     "platform": "TikTok",
-    "title": "SMIC +24 € : des miettes",
+    "title": "On tape sur le retraité",
     "status": "programmé"
    },
    {
     "time": "18:00",
     "platform": "TikTok",
-    "title": "Taxée à 2000 €",
+    "title": "Retraités ou dépenses de l'État",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Lundi 7",
-    "text": "5 TikTok + 2 Shorts (test volume)"
+    "day": "Dimanche 13",
+    "text": "Jusqu'à 5 TikTok, après téléchargement des nouvelles sources"
    }
   ],
   "notes": [
    "YouTube en pause depuis le 08/12.",
-   "11/12 : 4 TikTok au lieu de 5 (5e passage trop faible).",
-   "4 vidéos au lieu de 5 : les dernières sources de la release ne contenaient plus d'autre moment fort.",
-   "8 nouveaux débats ajoutés à todo.txt (jeudi 10/12)."
+   "12/12 : 4 TikTok au lieu de 5 (pas de 5e moment assez fort dans les dernières sources).",
+   "16 nouveaux débats ajoutés à todo.txt (samedi 12/12)."
   ],
   "analyses": [
    {
