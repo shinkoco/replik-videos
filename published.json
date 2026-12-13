@@ -451,5 +451,57 @@
    "heure": "2026-12-12T18:00",
    "zernio_post": "6b1ce53c7418c12003e7e213"
   }
+ },
+ {
+  "date": "2026-12-13",
+  "source": "gg-immobilier-20ans",
+  "passage": [
+   476.2,
+   542.0
+  ],
+  "slug": "immo-rentier",
+  "tiktok": {
+   "heure": "2026-12-13T10:00",
+   "zernio_post": "6b1e40455522233a1a668086"
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "source": "gg-stress-finlande",
+  "passage": [
+   769.1,
+   847.3
+  ],
+  "slug": "finlande-salaire",
+  "tiktok": {
+   "heure": "2026-12-13T12:00",
+   "zernio_post": "6b1e40479cb43338e7662bc0"
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "source": "gg-decouvert-bancaire",
+  "passage": [
+   364.6,
+   448.8
+  ],
+  "slug": "decouvert-interdit",
+  "tiktok": {
+   "heure": "2026-12-13T15:00",
+   "zernio_post": "6b1e40489cb43338e7662bcb"
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "source": "gg-immobilier-20ans",
+  "passage": [
+   99.9,
+   172.6
+  ],
+  "slug": "heritage-propriete",
+  "tiktok": {
+   "heure": "2026-12-13T18:00",
+   "zernio_post": "6b1e40495522233a1a66809c"
+  }
  }
 ]

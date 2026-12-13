@@ -1,22 +1,20 @@
 {
- "updated": "2026-12-12T08:15+01:00",
- "date_label": "Samedi 12 décembre",
- "alerts": [
-  "REPLIK : plus de sources dans la release, double-clique sur REPLIK-sources (Mac) aujourd'hui pour les vidéos de demain."
- ],
+ "updated": "2026-12-13T07:55+01:00",
+ "date_label": "Dimanche 13 décembre",
+ "alerts": [],
  "channel": {
   "name": "REPLIK",
   "headline": [
    "REPLIK ",
-   "82 abonnés TikTok"
+   "83 abonnés TikTok"
   ],
-  "summary": "4 TikTok programmés aujourd'hui. La vidéo Natoo (107 000 vues) reste la locomotive ; l'emoji famille atteint 14 000 vues.",
+  "summary": "4 TikTok programmés aujourd'hui. 135 801 vues sur les vidéos suivies depuis le 05/12.",
   "kpis": [
    {
     "platform": "TikTok",
     "label": "Vues",
     "detail": "vidéos publiées depuis le 05/12",
-    "value": 132512,
+    "value": 135801,
     "unit": "vues",
     "bar": 1
    },
@@ -31,45 +29,44 @@
   ],
   "followers": {
    "label": "Abonnés TikTok",
-   "value": 82,
+   "value": 83,
    "goal": 1000
   },
   "today": [
    {
     "time": "10:00",
     "platform": "TikTok",
-    "title": "Gen Z et arrêts maladie",
+    "title": "À 20 ans, 3 boulots",
     "status": "programmé"
    },
    {
     "time": "12:00",
     "platform": "TikTok",
-    "title": "Au travail avec un genou luxé",
+    "title": "Salaire 3 fois supérieur en Finlande",
     "status": "programmé"
    },
    {
     "time": "15:00",
     "platform": "TikTok",
-    "title": "On tape sur le retraité",
+    "title": "Découvert bancaire",
     "status": "programmé"
    },
    {
     "time": "18:00",
     "platform": "TikTok",
-    "title": "Retraités ou dépenses de l'État",
+    "title": "Travail et propriété",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Dimanche 13",
-    "text": "Jusqu'à 5 TikTok, après téléchargement des nouvelles sources"
+    "day": "Lundi 14",
+    "text": "Jusqu'à 5 TikTok, sources disponibles"
    }
   ],
   "notes": [
    "YouTube en pause depuis le 08/12.",
-   "12/12 : 4 TikTok au lieu de 5 (pas de 5e moment assez fort dans les dernières sources).",
-   "16 nouveaux débats ajoutés à todo.txt (samedi 12/12)."
+   "13/12 : 4 TikTok au lieu de 5 (qualité d'abord)."
   ],
   "analyses": [
    {
@@ -88,6 +85,7 @@
      "Test volume maintenu jusqu'au 19/12."
     ]
    }
-  ]
+  ],
+  "videos": []
  }
 }
