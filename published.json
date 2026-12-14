@@ -503,5 +503,70 @@
    "heure": "2026-12-13T18:00",
    "zernio_post": "6b1e40495522233a1a66809c"
   }
+ },
+ {
+  "date": "2026-12-14",
+  "source": "onpc-sebastien-salame",
+  "passage": [
+   12.3,
+   71.9
+  ],
+  "slug": "sebastien-femmes",
+  "tiktok": {
+   "heure": "2026-12-14T10:00",
+   "zernio_post": "6b1f91c6fb79e00bee9d7f0b"
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "source": "gg-gta-lycee",
+  "passage": [
+   339.2,
+   418.6
+  ],
+  "slug": "gta-beaujolais",
+  "tiktok": {
+   "heure": "2026-12-14T12:00",
+   "zernio_post": "6b1f91c75e5189b437a4d993"
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "source": "onpc-lemercier-moix",
+  "passage": [
+   70.4,
+   140.9
+  ],
+  "slug": "lemercier-intouchable",
+  "tiktok": {
+   "heure": "2026-12-14T15:00",
+   "zernio_post": "6b1f91c8fb79e00bee9d7f13"
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "source": "bfm-proprietaire",
+  "passage": [
+   398.2,
+   482.9
+  ],
+  "slug": "castrer-proprietaire",
+  "tiktok": {
+   "heure": "2026-12-14T18:00",
+   "zernio_post": "6b1f91ca5e5189b437a4d9a0"
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "source": "onpc-sebastien-salame",
+  "passage": [
+   133.5,
+   196.0
+  ],
+  "slug": "sebastien-mere",
+  "tiktok": {
+   "heure": "2026-12-14T21:00",
+   "zernio_post": "6b1f91cb5e5189b437a4d9a7"
+  }
  }
 ]

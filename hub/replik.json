@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13T07:55+01:00",
- "date_label": "Dimanche 13 décembre",
+ "updated": "2026-12-14T07:55+01:00",
+ "date_label": "Lundi 14 décembre",
  "alerts": [],
  "channel": {
   "name": "REPLIK",
   "headline": [
    "REPLIK ",
-   "83 abonnés TikTok"
+   "87 abonnés TikTok"
   ],
-  "summary": "4 TikTok programmés aujourd'hui. 135 801 vues sur les vidéos suivies depuis le 05/12.",
+  "summary": "5 TikTok programmés aujourd'hui. 31 385 vues sur les 28 vidéos publiées du 07 au 13/12.",
   "kpis": [
    {
     "platform": "TikTok",
     "label": "Vues",
-    "detail": "vidéos publiées depuis le 05/12",
-    "value": 135801,
+    "detail": "vidéos publiées depuis le 07/12",
+    "value": 31385,
     "unit": "vues",
     "bar": 1
    },
@@ -29,44 +29,49 @@
   ],
   "followers": {
    "label": "Abonnés TikTok",
-   "value": 83,
+   "value": 87,
    "goal": 1000
   },
   "today": [
    {
     "time": "10:00",
     "platform": "TikTok",
-    "title": "À 20 ans, 3 boulots",
+    "title": "Sébastien face à Salamé",
     "status": "programmé"
    },
    {
     "time": "12:00",
     "platform": "TikTok",
-    "title": "Salaire 3 fois supérieur en Finlande",
+    "title": "GTA VI au travail",
     "status": "programmé"
    },
    {
     "time": "15:00",
     "platform": "TikTok",
-    "title": "Découvert bancaire",
+    "title": "Lemercier intouchable ?",
     "status": "programmé"
    },
    {
     "time": "18:00",
     "platform": "TikTok",
-    "title": "Travail et propriété",
+    "title": "Crise du logement",
+    "status": "programmé"
+   },
+   {
+    "time": "21:00",
+    "platform": "TikTok",
+    "title": "La faute à la mère",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Lundi 14",
-    "text": "Jusqu'à 5 TikTok, sources disponibles"
+    "day": "Mardi 15",
+    "text": "Jusqu'à 5 TikTok, nouvelles sources à télécharger"
    }
   ],
   "notes": [
-   "YouTube en pause depuis le 08/12.",
-   "13/12 : 4 TikTok au lieu de 5 (qualité d'abord)."
+   "YouTube en pause depuis le 08/12."
   ],
   "analyses": [
    {
@@ -84,8 +89,128 @@
      "Privilégier les sources argent / salaires de célébrités dans todo.txt.",
      "Test volume maintenu jusqu'au 19/12."
     ]
+   },
+   {
+    "date": "2026-12-14",
+    "title": "Bilan semaine 2",
+    "tag": "lundi",
+    "summary": "28 TikTok publiés du 07 au 13/12 : 31385 vues au total, 87 abonnés (+23 depuis le 07/12).",
+    "points": [
+     "Débat société : l'emoji famille supprimé pour ne blesser personne ? Gi : 14026 vues.",
+     "Débat travail : « Tout le temps malade, ça me tire l'équipe vers le ba : 3913 vues.",
+     "Clash chroniqueurs : « le réalisateur coupe son micro », 20 ans d'Afte : 2881 vues."
+    ],
+    "decisions": [
+     "Test volume maintenu jusqu'au 19/12, bilan complet ce jour-là."
+    ]
    }
   ],
-  "videos": []
+  "videos": [
+   {
+    "date": "2026-12-13",
+    "title": "Débat logement : le travail permet-il encore de devenir propriétaire ?",
+    "platform": "TikTok",
+    "views": 239,
+    "value": 239
+   },
+   {
+    "date": "2026-12-13",
+    "title": "Débat découvert bancaire : protéger les clients ou les pénaliser ?",
+    "platform": "TikTok",
+    "views": 492,
+    "value": 492
+   },
+   {
+    "date": "2026-12-13",
+    "title": "Salaire : « Mon salaire est 3 fois supérieur » depuis son départ en Finlande",
+    "platform": "TikTok",
+    "views": 640,
+    "value": 640
+   },
+   {
+    "date": "2026-12-13",
+    "title": "Immobilier : « À 20 ans, j'avais 3 boulots », il raconte comment il a acheté",
+    "platform": "TikTok",
+    "views": 433,
+    "value": 433
+   },
+   {
+    "date": "2026-12-12",
+    "title": "Débat budget : faut-il toucher aux retraités ou aux dépenses de l'État ? Le ton monte.",
+    "platform": "TikTok",
+    "views": 219,
+    "value": 219
+   },
+   {
+    "date": "2026-12-12",
+    "title": "Clash en direct : « On n'arrête pas de taper sur le retraité », Joël interpelle le plateau 🔥",
+    "platform": "TikTok",
+    "views": 673,
+    "value": 673
+   },
+   {
+    "date": "2026-12-12",
+    "title": "Débat travail : travailler avec un genou luxé, faute de pouvoir s'arrêter ? Une commerçante témoigne.",
+    "platform": "TikTok",
+    "views": 235,
+    "value": 235
+   },
+   {
+    "date": "2026-12-12",
+    "title": "Débat travail : « Tout le temps malade, ça me tire l'équipe vers le bas » 😳 la Gen Z en prend pour son grade.",
+    "platform": "TikTok",
+    "views": 3913,
+    "value": 3913
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Débat salaire : elle passe à 2000 euros et se retrouve « taxée complètement » 😤",
+    "platform": "TikTok",
+    "views": 1049,
+    "value": 1049
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Débat SMIC : +24 euros, « c'est des miettes pour le peuple » selon Jérémy, agent logistique.",
+    "platform": "TikTok",
+    "views": 306,
+    "value": 306
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Clash en direct : faut-il faire payer les retraités ? Mourad et Antoine s'affrontent 🔥",
+    "platform": "TikTok",
+    "views": 243,
+    "value": 243
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Débat travail : « Tu ne veux pas le faire, tu démissionnes » 😳 une responsable de magasin face aux faux arrêts maladie.",
+    "platform": "TikTok",
+    "views": 212,
+    "value": 212
+   },
+   {
+    "date": "2026-12-10",
+    "title": "Débat YouTubeurs : Natoo « déjà vieille » à 30 ans face à Ruquier",
+    "platform": "TikTok",
+    "views": 445,
+    "value": 445
+   },
+   {
+    "date": "2026-12-10",
+    "title": "Clash chroniqueurs : « le réalisateur coupe son micro », 20 ans d'After Foot avec Daniel Riolo",
+    "platform": "TikTok",
+    "views": 2881,
+    "value": 2881
+   },
+   {
+    "date": "2026-12-10",
+    "title": "Clash en direct : un patron de supermarché face aux syndicats « ils servent à rien »",
+    "platform": "TikTok",
+    "views": 461,
+    "value": 461
+   }
+  ]
  }
 }
