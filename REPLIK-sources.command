@@ -2,6 +2,8 @@
 # REPLIK — télécharge les sources en pleine qualité et les dépose dans la release GitHub « sources ».
 # Double-clic (Mac), idéalement mardi, jeudi et samedi. Prérequis : voir sources/README.md
 # Traite les chaînes à la suite : EN BOUCLE, TELLR, PIV
+# mise à jour du script lui-même (prise en compte au lancement suivant)
+git -C "$(cd "$(dirname "$0")" && pwd)" pull -q --rebase >/dev/null 2>&1
 for CHAN in en-boucle tellr piv; do
 DIR="$HOME/$CHAN-videos"
 REPO="shinkoco/$CHAN-videos"
