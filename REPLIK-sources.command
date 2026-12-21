@@ -39,6 +39,21 @@ while IFS="|" read -r -u 3 id url start end; do
   fi
   # Toutes les chaînes : YouTube demande de « confirmer que tu n'es pas un robot » -> on réutilise la session du navigateur du Mac
   ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}")
+  # PIV uniquement (direction « moments chauds », 21/12) : on ne télécharge que les sources chaudes
+  # (récentes ET très vues : critères dans piv-videos/tools/check_views.py). Sinon : écartée -> done.txt.
+  if [ "$CHAN" = "piv" ]; then
+    chk_f="/tmp/replik/chk_$id.info.json"; rm -f "$chk_f"
+    yt-dlp -q --no-warnings "${ck[@]}" --skip-download --write-info-json -o "/tmp/replik/chk_$id.%(ext)s" "$url" >/dev/null 2>&1
+    chk=$([ -f "$chk_f" ] && python3 "$DIR/tools/check_views.py" "$chk_f" 2>/dev/null)
+    rm -f "$chk_f"
+    if [ -n "$chk" ] && ! grep -q '"chaud": true' <<<"$chk"; then
+      echo "   🧊 pas assez chaud, écartée : $chk"
+      echo "$id" >> sources/done.txt
+      ( git add sources/done.txt && git commit -qm "source écartée (pas chaude) $id" && git push -q ) >/dev/null 2>&1
+      continue
+    fi
+    [ -n "$chk" ] && echo "   🔥 chaude : $chk"
+  fi
   if [ "$start" = "top" ]; then
     # vidéo LONGUE : on ne prend que les MEILLEURS MOMENTS, repérés grâce à la courbe « Les plus revus » de YouTube
     # (comme les clippeurs). Ligne todo.txt : id | lien | top | nombre de moments (4 par défaut)
