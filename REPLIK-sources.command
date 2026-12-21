@@ -26,9 +26,9 @@ while IFS="|" read -r -u 3 id url start end; do
   tr_(){ printf '%s' "$1" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'; }
   id=$(tr_ "$id"); url=$(tr_ "$url"); start=$(tr_ "$start"); end=$(tr_ "$end")
   [[ -z "$id" || "$id" == \#* ]] && continue
-  grep -qx "$id.mp4" <<<"$have" && continue
-  grep -qx "${id}_top1.mp4" <<<"$have" && continue
-  grep -qx "$id" <<<"$done_list" && continue
+  grep -qx -- "$id.mp4" <<<"$have" && continue
+  grep -qx -- "${id}_top1.mp4" <<<"$have" && continue
+  grep -qx -- "$id" <<<"$done_list" && continue
   echo "⬇️  $id"
   out="/tmp/replik/$id.mp4"; rm -f "$out" "/tmp/replik/$id.info.json"
   if [ "$start" = "auto" ]; then
@@ -42,12 +42,13 @@ while IFS="|" read -r -u 3 id url start end; do
   ck=(--cookies-from-browser "${SRC_BROWSER:-chrome}")
   # Toutes les chaînes (PIV 21/12 « moments chauds », puis EN BOUCLE et TELLR) : on ne télécharge que les sources chaudes
   # (récentes ET très vues : critères dans tools/check_views.py). Sinon : écartée -> done.txt.
-  if [ -f "$SCRIPT_DIR/tools/check_views.py" ]; then
+  # EN BOUCLE (21/12, Mathieu) : PAS de filtre « chaud » (il écartait tous les anciens cartons) : nouveautés + vieux hits >= 500 k vues
+  if [ "$CHAN" != "en-boucle" ] && [ -f "$SCRIPT_DIR/tools/check_views.py" ]; then
     chk_f="/tmp/replik/chk_$id.info.json"; rm -f "$chk_f"
     yt-dlp -q --no-warnings "${ck[@]}" --skip-download --write-info-json -o "/tmp/replik/chk_$id.%(ext)s" "$url" >/dev/null 2>&1
     chk=$([ -f "$chk_f" ] && python3 "$SCRIPT_DIR/tools/check_views.py" "$chk_f" 2>/dev/null)
     rm -f "$chk_f"
-    if [ -n "$chk" ] && ! grep -q '"chaud": true' <<<"$chk"; then
+    if [ -n "$chk" ] && ! grep -q -- '"chaud": true' <<<"$chk"; then
       echo "   🧊 pas assez chaud, écartée : $chk"
       echo "$id" >> sources/done.txt
       ( git add sources/done.txt && git commit -qm "source écartée (pas chaude) $id" && git push -q ) >/dev/null 2>&1
