@@ -16,7 +16,7 @@ gh release view sources -R "$REPO" >/dev/null 2>&1 || gh release create sources 
 for id in $(grep -v '^#' sources/done.txt 2>/dev/null); do
   gh release delete-asset sources "$id.mp4" -R "$REPO" -y >/dev/null 2>&1 && echo "🧹 $id supprimé"
   gh release delete-asset sources "$id.info.json" -R "$REPO" -y >/dev/null 2>&1
-  for k in 1 2 3 4 5 6; do gh release delete-asset sources "${id}_top$k.mp4" -R "$REPO" -y >/dev/null 2>&1; done
+  for k in 1 2 3 4 5 6 7 8 9 10; do gh release delete-asset sources "${id}_top$k.mp4" -R "$REPO" -y >/dev/null 2>&1; done
 done
 have=$(gh release view sources -R "$REPO" --json assets -q '.assets[].name')
 done_list=$(cat sources/done.txt 2>/dev/null)
@@ -70,7 +70,7 @@ n, D = int(sys.argv[2] or 4), d.get("duration") or 0
 out = []
 for h in sorted(d.get("heatmap") or [], key=lambda h: -h["value"]):
     c = (h["start_time"] + h["end_time"]) / 2
-    if c < 30 or (D and c > D - 20) or any(abs(c - o) < 120 for o in out):
+    if c < 30 or (D and c > D - 20) or any(abs(c - o) < 90 for o in out):
         continue
     out.append(c)
     if len(out) >= n:
