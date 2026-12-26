@@ -43,7 +43,7 @@ while IFS="|" read -r -u 3 id url start end; do
   # Toutes les chaînes (PIV 21/12 « moments chauds », puis EN BOUCLE et TELLR) : on ne télécharge que les sources chaudes
   # (récentes ET très vues : critères dans tools/check_views.py). Sinon : écartée -> done.txt.
   # EN BOUCLE (21/12, Mathieu) : PAS de filtre « chaud » (il écartait tous les anciens cartons) : nouveautés + vieux hits >= 500 k vues
-  if [ "$CHAN" != "en-boucle" ] && [ -f "$SCRIPT_DIR/tools/check_views.py" ]; then
+  if [ "$CHAN" != "en-boucle" ] && [ -f "$SCRIPT_DIR/tools/check_views.py" ] && [[ "$id" != nocheck_* ]]; then
     chk_f="/tmp/replik/chk_$id.info.json"; rm -f "$chk_f"
     yt-dlp -q --no-warnings "${ck[@]}" --skip-download --write-info-json -o "/tmp/replik/chk_$id.%(ext)s" "$url" >/dev/null 2>&1
     chk=$([ -f "$chk_f" ] && python3 "$SCRIPT_DIR/tools/check_views.py" "$chk_f" 2>/dev/null)
